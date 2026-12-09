@@ -1,0 +1,16 @@
+# Install dependencies and build the application inside the image.
+node_modules/
+.next/
+out/
+
+# Exclude real environment configuration; keep the documented example.
+.env
+.env.*
+!.env.example
+
+# Exclude generated logs, tool caches and local editor metadata.
+*.log
+*.tsbuildinfo
+.eslintcache
+.DS_Store
+.git/

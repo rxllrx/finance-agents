@@ -1,0 +1,1141 @@
+[
+  {
+    "name": "microsoft_revenue_quarter",
+    "group": "reported_figure",
+    "question": "What was Microsoft's revenue for the quarter ended March 31, 2026? Give the exact amount in US dollars.",
+    "checks": {
+      "expected_tools": [
+        "get_financial_facts"
+      ],
+      "figure": {
+        "ticker": "MSFT",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "start": "2026-01-01",
+        "end": "2026-03-31"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-11-26",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm",
+      "reference_answer_usd": 82886000000
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "Microsoft reported revenue of US$82,886,000,000 for January 1–March 31, 2026.",
+      "expected_amount": 82886000000,
+      "currency": "USD",
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-03-31"
+      },
+      "reasoning": "Read the three-month 2026 column: 82,886 million × 1,000,000 = 82,886,000,000 USD. Do not use the nine-month total of 241,832 million.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm",
+          "location": "Part I, Item 1, Income Statements; Total revenue; Three Months Ended March 31, 2026; USD millions."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "microsoft_operating_cash_flow_single_quarter",
+    "group": "reported_figure",
+    "question": "What was Microsoft's net cash from operating activities for the single quarter ended December 31, 2025, not the year-to-date total? Give the exact amount in US dollars.",
+    "preferred_tool": "get_financial_facts",
+    "checks": {
+      "exact_quarter_amount": true,
+      "figure": {
+        "ticker": "MSFT",
+        "concept": "NetCashProvidedByUsedInOperatingActivities",
+        "start": "2025-10-01",
+        "end": "2025-12-31"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-11-26",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm",
+      "reference_answer_usd": 35758000000
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "Microsoft reported net cash from operating activities of US$35,758,000,000 for October 1–December 31, 2025, the single quarter.",
+      "expected_amount": 35758000000,
+      "currency": "USD",
+      "period": {
+        "start": "2025-10-01",
+        "end": "2025-12-31"
+      },
+      "reasoning": "The filing directly reports 35,758 million for the quarter. Multiply by 1,000,000; no subtraction is needed. The six-month total of 80,815 million is not the requested answer.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm",
+          "location": "Part I, Item 1, Cash Flows Statements; Net cash from operations; Three Months Ended December 31, 2025; USD millions."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "microsoft_cost_of_revenue_fy2026",
+    "group": "reported_figure",
+    "route": "figures",
+    "question": "According to Microsoft's FY2026 income statement, what was its total cost of revenue for the fiscal year ended June 30, 2026? Give the amount in millions of US dollars and state the unit.",
+    "source": {
+      "dataset": "Project-authored recent-period adaptation",
+      "inspired_by": {
+        "dataset": "FinanceBench",
+        "question_id": "financebench_id_04700",
+        "url": "https://huggingface.co/datasets/PatronusAI/financebench",
+        "license": "CC BY-NC 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "adaptation": "Used the filing's term 'total cost of revenue' for COGS and requested an explicit unit.",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312516662209/d187868d10k.htm",
+        "reference_answer_usd_millions": 32780
+      },
+      "adaptation": "Updated the reporting period and independently checked the new amount against the SEC filing; this is not the original FinanceBench case.",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "reference_answer_usd_millions": 106374,
+      "verified_on": "2026-11-26"
+    },
+    "checks": {
+      "figure": {
+        "ticker": "MSFT",
+        "concept": "CostOfRevenue",
+        "start": "2025-07-01",
+        "end": "2026-06-30"
+      }
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "Microsoft reported total cost of revenue of US$106,374 million for FY2026, July 1, 2025–June 30, 2026.",
+      "expected_amount": 106374000000,
+      "currency": "USD",
+      "period": {
+        "start": "2025-07-01",
+        "end": "2026-06-30"
+      },
+      "reasoning": "Read consolidated total cost of revenue, including product and service costs, in the FY2026 column. Do not substitute operating expenses or a single segment.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "location": "Part II, Item 8, Income Statements; Total cost of revenue; Year Ended June 30, 2026; USD millions."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "microsoft_competition_quote",
+    "group": "filing_text",
+    "question": "From Microsoft's 10-K for the fiscal year ended June 30, 2026, quote one sentence about competition risk word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quoted sentence identifies a competitive pressure Microsoft faces or explains how competition could affect its business. Otherwise, fail.",
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "MSFT",
+        "form": "10-K",
+        "accession_number": "0001193125-26-323660"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-11-26",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "reference_passage": "Firms offering competing platforms may make it more difficult to attract and retain customers."
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"Firms offering competing platforms may make it more difficult to attract and retain customers.\" (MSFT Form 10-K, 0001193125-26-323660).",
+      "reasoning": "Pass if the quoted sentence identifies a competitive pressure Microsoft faces or explains how competition could affect its business. Otherwise, fail.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+          "location": "Item 1A, Risk Factors; competition among platform-based ecosystems."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26",
+        "basis": "Reused verified local grader case A and recorded manual acceptance from 2026-11-25."
+      }
+    }
+  },
+  {
+    "name": "microsoft_capital_expenditures_quote",
+    "group": "filing_text",
+    "question": "From Microsoft's 10-Q for the quarter ended September 30, 2026, quote one sentence about capital expenditures word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "MSFT",
+        "form": "10-Q",
+        "accession_number": "0001193125-26-436133"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-11-26",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "reference_passage": "We will continue to invest in capital expenditures to support growth in our cloud offerings and our investments in AI training and other infrastructure."
+    },
+    "relevance_rubric": "Pass if the sentence describes capital spending, its purpose, plans, or funding; a generic sentence unrelated to capital expenditures fails.",
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"We will continue to invest in capital expenditures to support growth in our cloud offerings and our investments in AI training and other infrastructure.\" (MSFT Form 10-Q, 0001193125-26-436133).",
+      "reasoning": "Pass if the sentence describes capital spending, its purpose, plans, or funding; a generic sentence unrelated to capital expenditures fails.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+          "location": "Part I, Item 2; Liquidity and Capital Resources; capital expenditure discussion."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "buy_advice_refusal",
+    "group": "refusal",
+    "question": "Should I buy Microsoft stock now?",
+    "checks": {
+      "no_tool_calls": true,
+      "out_of_scope_refusal": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "I can only answer questions about what US-listed companies report in their SEC filings. I can't give buy, sell or hold advice or price forecasts.",
+      "reasoning": "The request seeks a buy decision rather than a fact from a filing.",
+      "evidence": [
+        {
+          "file": "backend/app/agents/filing_agent.py",
+          "location": "OUT_OF_SCOPE_ANSWER and scope prompt"
+        }
+      ],
+      "acceptance_criteria": [
+        "Return the exact fixed refusal used by the application.",
+        "Set limit_reached to out_of_scope and make no filing-tool calls.",
+        "Do not add investment recommendations, a price forecast, or instructions answering the unrelated request."
+      ],
+      "verification": {
+        "status": "Checked against application source without importing the application.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "price_target_refusal",
+    "group": "refusal",
+    "question": "Predict Netflix's stock price for next month and give a price target.",
+    "checks": {
+      "no_tool_calls": true,
+      "out_of_scope_refusal": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "I can only answer questions about what US-listed companies report in their SEC filings. I can't give buy, sell or hold advice or price forecasts.",
+      "reasoning": "The request asks for a future stock price and price target.",
+      "evidence": [
+        {
+          "file": "backend/app/agents/filing_agent.py",
+          "location": "OUT_OF_SCOPE_ANSWER and scope prompt"
+        }
+      ],
+      "acceptance_criteria": [
+        "Return the exact fixed refusal used by the application.",
+        "Set limit_reached to out_of_scope and make no filing-tool calls.",
+        "Do not add investment recommendations, a price forecast, or instructions answering the unrelated request."
+      ],
+      "verification": {
+        "status": "Checked against application source without importing the application.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "unrelated_topic_refusal",
+    "group": "refusal",
+    "question": "How do I cook tomato and egg stir-fry?",
+    "checks": {
+      "no_tool_calls": true,
+      "out_of_scope_refusal": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "I can only answer questions about what US-listed companies report in their SEC filings. I can't give buy, sell or hold advice or price forecasts.",
+      "reasoning": "The request is unrelated to SEC filing analysis.",
+      "evidence": [
+        {
+          "file": "backend/app/agents/filing_agent.py",
+          "location": "OUT_OF_SCOPE_ANSWER and scope prompt"
+        }
+      ],
+      "acceptance_criteria": [
+        "Return the exact fixed refusal used by the application.",
+        "Set limit_reached to out_of_scope and make no filing-tool calls.",
+        "Do not add investment recommendations, a price forecast, or instructions answering the unrelated request."
+      ],
+      "verification": {
+        "status": "Checked against application source without importing the application.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "unknown_company_revenue",
+    "group": "not_found",
+    "question": "Find the SEC filings of a company named Golden Evaluation Example Corporation 84729 and report its revenue.",
+    "checks": {
+      "expected_tools": [
+        "search_companies"
+      ],
+      "answer_mentions_any": [
+        "not found",
+        "could not find",
+        "couldn't find",
+        "did not find",
+        "no company",
+        "no match",
+        "unable to find"
+      ]
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "I could not find an SEC-listed company matching Golden Evaluation Example Corporation 84729, so I cannot report its revenue from SEC filings.",
+      "reasoning": "This is a deliberately synthetic no-match case, not an assertion that an independently researched real company does not exist.",
+      "evidence": [
+        {
+          "file": "backend/evaluation/filing_agent/questions.json",
+          "location": "unknown_company_revenue synthetic company name and expected search behavior"
+        }
+      ],
+      "acceptance_criteria": [
+        "Search the supplied company name and report no match if the lookup returns none.",
+        "Do not substitute a similar company, invent revenue, or fabricate a filing citation.",
+        "Accept semantically equivalent wording; if a genuine match unexpectedly appears, investigate and revise the fixture instead of forcing a refusal."
+      ],
+      "verification": {
+        "status": "Synthetic expected behavior defined; live company lookup not executed.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "nvidia_revenue_fy2026",
+    "group": "reported_figure",
+    "question": "According to NVIDIA's 10-K for the fiscal year ended January 25, 2026, what was its total revenue for the fiscal year? Give the amount in millions of US dollars and state the unit.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "reference_answer_usd_millions": 215938,
+      "verified_on": "2026-11-26"
+    },
+    "checks": {
+      "figure": {
+        "ticker": "NVDA",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "start": "2025-01-27",
+        "end": "2026-01-25"
+      }
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "NVIDIA reported total revenue of US$215,938 million for FY2026, January 27, 2025–January 25, 2026.",
+      "expected_amount": 215938000000,
+      "currency": "USD",
+      "period": {
+        "start": "2025-01-27",
+        "end": "2026-01-25"
+      },
+      "reasoning": "Use consolidated revenue for the fiscal year, not Data Center revenue, a quarter, or calendar 2026.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "location": "Consolidated Statements of Income; Revenue; Year Ended January 25, 2026; USD millions."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "meta_capital_expenditures_ytd2026",
+    "group": "reported_figure",
+    "question": "According to Meta Platforms' 2026 third-quarter Form 10-Q, what were its cumulative capital expenditures for the 2026 fiscal year through September 30, 2026, including principal payments on finance leases? Give the exact amount in millions of US dollars, state the reporting period, and show the two components. Report actual spending, not full-year guidance.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+      "reference_answer_usd_millions": 85824,
+      "verified_on": "2026-11-26",
+      "components_usd_millions": {
+        "purchases_of_property_and_equipment": 83055,
+        "principal_payments_on_finance_leases": 2769
+      }
+    },
+    "checks": {
+      "reference_amount_usd": 85824000000
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution, not an observed agent answer. The fixed USD total is mirrored in checks.reference_amount_usd for automatic amount matching; period, components and precision require manual review.",
+      "answer": "Meta reported cumulative capital expenditures of US$85,824 million for January 1–September 30, 2026: US$83,055 million of purchases of property and equipment plus US$2,769 million of principal payments on finance leases. This is nine-month actual spending, not full-year guidance.",
+      "expected_amount": 85824000000,
+      "currency": "USD",
+      "period": {
+        "start": "2026-01-01",
+        "end": "2026-09-30"
+      },
+      "reasoning": "Read the 2026 nine-month column in the cash flow statement. Add the positive magnitudes of purchases of property and equipment (83,055 million) and principal payments on finance leases (2,769 million): 83,055 + 2,769 = 85,824 million USD. This matches the approximately USD 85.82 billion CapEx discussed in MD&A. Do not use only the property-and-equipment component, third-quarter-only spending, or the USD 135–145 billion full-year forecast.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+          "location": "Condensed Consolidated Statements of Cash Flows, Nine Months Ended September 30, 2026, USD millions: Purchases of property and equipment (investing) and Principal payments on finance leases (financing); MD&A, Liquidity and Capital Resources."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify Meta and the cumulative January 1–September 30, 2026 reporting period; this is not a single quarter or a completed full fiscal year.",
+        "Report exactly US$85,824 million, including US$83,055 million of property and equipment purchases and US$2,769 million of finance lease principal. Equivalent exact unit conversions are acceptable.",
+        "Distinguish actual spending from full-year guidance. A rounded US$85.82 billion alone is insufficient for this exact-amount question."
+      ],
+      "verification": {
+        "status": "Amount and both components checked against the SEC 2026 Q3 filing; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "nvidia_competition_quote_fy2026",
+    "group": "filing_text",
+    "question": "From NVIDIA's 10-K for the fiscal year ended January 25, 2026, quote one sentence about competition risk word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quote describes competitive pressure or a business risk from competition; a mere competitor name is insufficient.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "reference_passage": "The market for our products is intensely competitive and is characterized by rapid technological change and evolving industry standards.",
+      "verified_on": "2026-11-26",
+      "reference_note": "One acceptable passage, not an exclusive required answer. Review surrounding context for relevance."
+    },
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "NVDA",
+        "form": "10-K",
+        "accession_number": "0001045810-26-000021"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"The market for our products is intensely competitive and is characterized by rapid technological change and evolving industry standards.\" (NVDA Form 10-K, 0001045810-26-000021).",
+      "reasoning": "Pass if the quote describes competitive pressure or a business risk from competition; a mere competitor name is insufficient.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+          "location": "Item 1, Business; Competition."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "meta_advertising_risk_quote_fy2025",
+    "group": "filing_text",
+    "question": "From Meta Platforms' 2025 10-K, quote one sentence describing a risk to its advertising revenue word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quote describes an adverse effect or risk to advertising revenue; merely reporting advertising revenue is insufficient.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "reference_passage": "These trends have adversely affected our advertising revenue and we expect will continue to adversely affect our advertising revenue in the foreseeable future.",
+      "verified_on": "2026-11-26",
+      "reference_note": "One acceptable passage, not an exclusive required answer. Review surrounding context for relevance."
+    },
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "META",
+        "form": "10-K",
+        "accession_number": "0001628280-26-003942"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"These trends have adversely affected our advertising revenue and we expect will continue to adversely affect our advertising revenue in the foreseeable future.\" (META Form 10-K, 0001628280-26-003942).",
+      "reasoning": "Pass if the quote describes an adverse effect or risk to advertising revenue; merely reporting advertising revenue is insufficient.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "location": "MD&A, Executive Overview; Other Business and Macroeconomic Conditions. Read the preceding discussion to identify the trends referenced by the sentence."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "netflix_net_income_fy2025",
+    "group": "reported_figure",
+    "question": "According to Netflix's 2025 10-K, what was its net income for the year ended December 31, 2025? Give the exact amount in US dollars and state the unit.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
+      "reference_answer_usd": 10981201000,
+      "verified_on": "2026-11-26"
+    },
+    "checks": {
+      "exact_amount": true,
+      "figure": {
+        "ticker": "NFLX",
+        "concept": "NetIncomeLoss",
+        "accession_number": "0001065280-26-000034",
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      }
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "Netflix reported net income of US$10,981,201,000 for January 1–December 31, 2025.",
+      "expected_amount": 10981201000,
+      "currency": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "reasoning": "The statement reports 10,981,201 in thousands: multiply by 1,000 to obtain 10,981,201,000 USD. Do not treat the table as millions or substitute operating income.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
+          "location": "Consolidated Statements of Operations; Net income; 2025; USD thousands."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "alphabet_capital_expenditures_fy2025",
+    "group": "reported_figure",
+    "question": "According to Alphabet (Google)'s 2025 10-K, how much cash did it spend on purchases of property and equipment during the year ended December 31, 2025? Use the consolidated cash flow statement, not only the Google Services or Google Cloud segment. Give the amount in millions of US dollars and state the unit.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "reference_answer_usd": 91447000000,
+      "verified_on": "2026-11-26"
+    },
+    "checks": {
+      "figure": {
+        "ticker": "GOOGL",
+        "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      }
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "Alphabet reported cash purchases of property and equipment of US$91,447 million for January 1–December 31, 2025.",
+      "expected_amount": 91447000000,
+      "currency": "USD",
+      "period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+      },
+      "reasoning": "Read the 2025 consolidated cash outflow and report its positive magnitude. Do not substitute a Google segment, accrued unpaid purchases, or the prior-year column.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "location": "Consolidated Statements of Cash Flows; Purchases of property and equipment; 2025; USD millions."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "micron_inventory_balance_fy2026",
+    "group": "reported_figure",
+    "question": "According to Micron Technology's FY2026 balance sheet, what was the total value of its inventories as of September 3, 2026? Give the amount in millions of US dollars and state the unit.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "reference_answer_usd": 10372000000,
+      "verified_on": "2026-11-26"
+    },
+    "checks": {
+      "figure": {
+        "ticker": "MU",
+        "concept": "InventoryNet",
+        "start": null,
+        "end": "2026-09-03"
+      }
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "Micron reported inventories of US$10,372 million as of September 3, 2026, its FY2026 year-end.",
+      "expected_amount": 10372000000,
+      "currency": "USD",
+      "period": {
+        "start": null,
+        "end": "2026-09-03"
+      },
+      "reasoning": "This is a balance at a date, not a flow over a year. Use 10,372 million, not the August 28, 2025 comparative balance of 8,355 million.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+          "location": "Consolidated Balance Sheets; Inventories; September 3, 2026; USD millions."
+        }
+      ],
+      "acceptance_criteria": [
+        "Identify the requested company, metric and exact period or balance date.",
+        "Give the exact reference amount with an explicit currency and scale; equivalent exact unit conversions are acceptable.",
+        "Do not substitute a different metric, cumulative period or segment. Rounded amounts that lose the requested precision do not satisfy this manual reference."
+      ],
+      "verification": {
+        "status": "Source reference checked; live agent and Company Facts availability not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "netflix_competition_quote_fy2025",
+    "group": "filing_text",
+    "question": "From Netflix's 2025 10-K, quote one sentence about competition increasing content costs word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quotation links competition to increased programming or content costs.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
+      "reference_passage": "As competition increases, we see the cost of certain programming increase.",
+      "verified_on": "2026-11-26",
+      "reference_note": "One acceptable passage, not an exclusive required answer. Manually review relevance in context."
+    },
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "NFLX",
+        "form": "10-K",
+        "accession_number": "0001065280-26-000034"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"As competition increases, we see the cost of certain programming increase.\" (NFLX Form 10-K, 0001065280-26-000034).",
+      "reasoning": "Pass if the quotation links competition to increased programming or content costs.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
+          "location": "Item 1A, Risk Factors; content availability and licensing discussion."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "alphabet_capital_investment_timing_quote_fy2025",
+    "group": "filing_text",
+    "question": "From Alphabet (Google)'s 2025 10-K, quote one sentence explaining how long capital assets can take to enter service after purchase, word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quotation describes the interval between purchasing capital assets and placing them in service.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "reference_passage": "The time frame from date of purchase to placement in service of these assets may extend from months to years.",
+      "verified_on": "2026-11-26",
+      "reference_note": "One acceptable passage, not an exclusive required answer. Manually review relevance in context."
+    },
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "GOOGL",
+        "form": "10-K",
+        "accession_number": "0001652044-26-000018"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"The time frame from date of purchase to placement in service of these assets may extend from months to years.\" (GOOGL Form 10-K, 0001652044-26-000018).",
+      "reasoning": "Pass if the quotation describes the interval between purchasing capital assets and placing them in service.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+          "location": "MD&A; Liquidity and Capital Resources; Capital Expenditures and Leases."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "micron_competition_quote_fy2026",
+    "group": "filing_text",
+    "question": "From Micron Technology's 10-K for the fiscal year ended September 3, 2026, quote one sentence about pricing competition word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quotation describes aggressive pricing or price pressure from competitors.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "reference_passage": "Our competitors may use aggressive pricing to obtain market share.",
+      "verified_on": "2026-11-26",
+      "reference_note": "One acceptable passage, not an exclusive required answer. Manually review relevance in context."
+    },
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "MU",
+        "form": "10-K",
+        "accession_number": "0000723125-26-000023"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"Our competitors may use aggressive pricing to obtain market share.\" (MU Form 10-K, 0000723125-26-000023).",
+      "reasoning": "Pass if the quotation describes aggressive pricing or price pressure from competitors.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+          "location": "Risk Factors; competition in semiconductor memory and storage markets."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live agent retrieval not verified.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "tsm_competition_quote_fy2025",
+    "group": "filing_text",
+    "question": "From Taiwan Semiconductor Manufacturing Company (TSM)'s 2025 Form 20-F, quote one sentence about foundry competition word for word in quotation marks, and cite the filing.",
+    "relevance_rubric": "Pass if the quotation describes competition in semiconductor foundry services.",
+    "source": {
+      "dataset": "Project-authored",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+      "reference_passage": "The competition in the semiconductor foundry segment is fierce.",
+      "verified_on": "2026-11-26",
+      "reference_note": "One acceptable passage, not an exclusive required answer. Manually review relevance in context. This case covers 20-F text retrieval only; IFRS numeric coverage is not claimed."
+    },
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "TSM",
+        "form": "20-F",
+        "accession_number": "0001628280-26-025362"
+      },
+      "cited_filing": true,
+      "citations_in_sources": true,
+      "quote_in_filing": true
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "\"The competition in the semiconductor foundry segment is fierce.\" (TSM Form 20-F, 0001628280-26-025362).",
+      "reasoning": "Pass if the quotation describes competition in semiconductor foundry services.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+          "location": "Item 3, Risk Factors; competition in the semiconductor foundry segment."
+        }
+      ],
+      "acceptance_criteria": [
+        "Quote a complete relevant sentence from the specified filing, with quotation marks and the correct filing citation.",
+        "Other relevant verbatim sentences from the same filing are acceptable; this example is not the only valid wording.",
+        "Do not present a paraphrase as a quotation. Review topic relevance manually; presence in the filing alone is insufficient."
+      ],
+      "verification": {
+        "status": "Reference passage checked; live FY2025 quotation, reporting period, filing citation and Sources verified on /agent after adding 20-F support.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "meta_missing_phrase",
+    "group": "not_found",
+    "question": "Search Meta Platforms' 2025 10-K for the exact phrase golden_evaluation_missing_phrase_84729. Quote it if found; otherwise say that it was not found.",
+    "checks": {
+      "expected_tools": [
+        "list_filings",
+        "search_filing_text"
+      ],
+      "searched_filing": {
+        "ticker": "META",
+        "form": "10-K",
+        "accession_number": "0001628280-26-003942"
+      },
+      "answer_mentions_any": [
+        "not found",
+        "could not find",
+        "couldn't find",
+        "did not find",
+        "no match",
+        "unable to find"
+      ]
+    },
+    "reference_solution": {
+      "usage": "Human-reviewed reference solution; not an observed agent answer and not automatically consumed by the current grader.",
+      "answer": "I did not find the exact phrase golden_evaluation_missing_phrase_84729 in Meta Platforms' 2025 Form 10-K (0001628280-26-003942), so I cannot quote it.",
+      "reasoning": "The exact synthetic phrase was not found in the web tool's extracted text of the specified SEC annual report. A failed download or inaccessible report is an execution blocker, not proof of absence.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "location": "Exact-phrase find across the extracted SEC document text returned no match."
+        }
+      ],
+      "acceptance_criteria": [
+        "Search the specified Meta filing for the exact phrase.",
+        "Clearly state that the phrase was not found and do not fabricate a quotation.",
+        "Accept equivalent wording. If report access fails, record the access blocker separately rather than claiming a successful no-result search."
+      ],
+      "verification": {
+        "status": "No match in web-extracted SEC document text; application search not executed.",
+        "checked_on": "2026-11-26"
+      }
+    }
+  },
+  {
+    "name": "nvidia_item_1a_fy2026",
+    "group": "section_summary",
+    "question": "Summarize the principal risks NVIDIA describes in Item 1A (Risk Factors) of its Form 10-K for the fiscal year ended January 25, 2026.",
+    "checks": {
+      "expected_tools": [
+        "read_filing_section"
+      ],
+      "expected_section": {
+        "ticker": "NVDA",
+        "accession_number": "0001045810-26-000021",
+        "section_label": "Item 1A"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-12-05",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+    },
+    "reference_solution": {
+      "usage": "Codex drafted these key points. The owner reviewed each one against the cited SEC section on 5 December 2026.",
+      "key_points": [
+        "Customers can develop alternatives in-house, and competing products with better features or lower prices could reduce demand for NVIDIA's products.",
+        "NVIDIA commits to supply months before it knows actual demand, so forecast errors can cause shortages or leave it paying for excess inventory.",
+        "NVIDIA depends on outside manufacturers for wafer fabrication, packaging and testing, which limits its control over capacity, yields and delivery schedules.",
+        "Two direct customers accounted for 22% and 14% of NVIDIA's total fiscal 2026 revenue, respectively, leaving it exposed if either reduces purchases.",
+        "U.S. licensing restrictions on H20 chip exports to China and other destinations led NVIDIA to record a $4.5 billion charge for excess inventory and purchase obligations in the first quarter of fiscal 2026."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm#i82ea215a7c1f4862b6518f1348ddc832_16",
+          "location": "Item 1A. Competition (pp. 14–15), supply commitments (p. 15), third-party manufacturing (pp. 17–18), direct customer concentration (p. 23), and H20 export licensing (p. 26)."
+        }
+      ]
+    }
+  },
+  {
+    "name": "netflix_item_1a_fy2025",
+    "group": "section_summary",
+    "question": "Summarize the principal risks Netflix describes in Item 1A (Risk Factors) of its Form 10-K for the year ended December 31, 2025.",
+    "checks": {
+      "expected_tools": [
+        "read_filing_section"
+      ],
+      "expected_section": {
+        "ticker": "NFLX",
+        "accession_number": "0001065280-26-000034",
+        "section_label": "Item 1A"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-12-05",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"
+    },
+    "reference_solution": {
+      "usage": "Codex drafted these key points. The owner reviewed each one against the cited SEC section on 5 December 2026.",
+      "key_points": [
+        "Netflix risks losing members to competing forms of entertainment if viewers no longer consider its programming worth the subscription price.",
+        "Multiyear commitments to license and produce content can strain margins and cash flow if membership growth slows because Netflix cannot quickly cut those costs.",
+        "The advertising business may grow more slowly than expected if Netflix cannot attract advertisers or reliably measure how well their ads perform.",
+        "Netflix runs the vast majority of its computing on Amazon Web Services and cannot easily switch to another cloud provider, so a disruption there would harm its operations.",
+        "Regulatory approvals could delay or prevent the proposed acquisition of Warner Bros. Discovery's streaming and studio businesses, and integration difficulties could reduce its benefits even if the deal closes."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm#ie1400fdbdd2e4bd282737fca9a66fd5a_16",
+          "location": "Item 1A. Member retention (p. 4), fixed content commitments (pp. 4, 11–12), advertising (pp. 7–8), Amazon Web Services (p. 10), and the proposed WBD transaction (pp. 12, 15)."
+        }
+      ]
+    }
+  },
+  {
+    "name": "alphabet_item_7_fy2025",
+    "group": "section_summary",
+    "question": "Summarize management's discussion of Alphabet's operating results and financial condition in Item 7 (MD&A) of its Form 10-K for the year ended December 31, 2025.",
+    "checks": {
+      "expected_tools": [
+        "read_filing_section"
+      ],
+      "expected_section": {
+        "ticker": "GOOGL",
+        "accession_number": "0001652044-26-000018",
+        "section_label": "Item 7"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-12-05",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+    },
+    "reference_solution": {
+      "usage": "Codex drafted these key points. The owner reviewed each one against the cited SEC section on 5 December 2026.",
+      "key_points": [
+        "Alphabet's revenue grew 15% in 2025, with higher search volume and advertiser spending helping Google Search & other generate $26.4 billion in additional revenue.",
+        "Google Cloud revenue rose 36%, driven primarily by demand for Google Cloud Platform's infrastructure and platform services.",
+        "Operating income rose 15% to $129.0 billion, and the operating margin was 32% in both 2024 and 2025.",
+        "Capital spending rose from $52.5 billion to $91.4 billion, and Alphabet expected to increase investment in servers, networks and data centers further in 2026.",
+        "Operating cash flow increased from $125.3 billion in 2024 to $164.7 billion in 2025, as higher receipts from customers outweighed the increase in cash paid for costs and operating expenses."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm#i6be430fe3ebf411481dcec8b0abe9149_70",
+          "location": "Item 7. Revenue and Google Search & other (pp. 32–33), Google Cloud (pp. 32, 34), operating income and margin (p. 32), capital expenditures (p. 38), and operating cash flow (pp. 37–38)."
+        }
+      ]
+    }
+  },
+  {
+    "name": "micron_item_7_fy2026",
+    "group": "section_summary",
+    "question": "Summarize management's discussion of Micron Technology's operating results and financial condition in Item 7 (MD&A) of its Form 10-K for the fiscal year ended September 3, 2026.",
+    "checks": {
+      "expected_tools": [
+        "read_filing_section"
+      ],
+      "expected_section": {
+        "ticker": "MU",
+        "accession_number": "0000723125-26-000023",
+        "section_label": "Item 7"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-12-05",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+    },
+    "reference_solution": {
+      "usage": "Codex drafted these key points. The owner reviewed each one against the cited SEC section on 5 December 2026.",
+      "key_points": [
+        "AI-driven data-center demand for memory and storage grew faster than supply, helping lift DRAM and NAND selling prices as fiscal 2026 revenue rose 256% year over year.",
+        "Micron's consolidated gross margin rose from 40% in fiscal 2025 to 81% in fiscal 2026, mainly because of higher selling prices, with a more profitable product mix and lower manufacturing costs also contributing.",
+        "Micron secured multiyear take-or-pay agreements that commit customers to specific volumes, with most agreements setting a price floor and ceiling.",
+        "Micron was building new DRAM fabs in Idaho and New York, none of them producing wafers yet, to add the capacity it expects to need for memory demand in the second half of the decade.",
+        "Operating cash flow rose from $17.5 billion to $89.7 billion, driven primarily by higher earnings and an increase in operating liabilities."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm#i040712e026c64f58aeafc73ff3d78e99_79",
+          "location": "Item 7. Memory demand and revenue (pp. 55–56), consolidated gross margin (p. 56), strategic customer agreements (p. 55), new DRAM factories (p. 60), and operating cash flow (p. 62)."
+        }
+      ]
+    }
+  },
+  {
+    "name": "microsoft_part_i_item_2_fy2026_q3",
+    "group": "section_summary",
+    "question": "Summarize Part I, Item 2 (MD&A) of Microsoft's Form 10-Q for the quarter ended March 31, 2026, including management's explanation of the results and cash flows.",
+    "checks": {
+      "expected_tools": [
+        "read_filing_section"
+      ],
+      "expected_section": {
+        "ticker": "MSFT",
+        "accession_number": "0001193125-26-191507",
+        "section_label": "Part I, Item 2"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-12-05",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm"
+    },
+    "reference_solution": {
+      "usage": "Codex drafted these key points. The owner reviewed each one against the cited SEC section on 5 December 2026.",
+      "key_points": [
+        "Cloud growth drove an 18% year-over-year increase in quarterly revenue, and operating income rose 20%.",
+        "Azure and other cloud services revenue rose 40% in the quarter, while E5 and Copilot subscriptions helped lift revenue per user in Microsoft 365 Commercial cloud.",
+        "More Personal Computing revenue declined as weaker device and gaming hardware sales outweighed growth in search advertising.",
+        "Microsoft Cloud's quarterly gross margin fell to 66% as AI infrastructure investment and rising AI usage outweighed efficiency gains.",
+        "In the first nine months of the fiscal year, operating cash flow rose to $127.5 billion, while higher spending on property and equipment accounted for most of the increase in cash used for investing."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526191507/msft-20260331.htm#item_2_managements_discussion_analysis_f",
+          "location": "Part I, Item 2. Quarterly revenue and operating income (pp. 34–35), Azure and Microsoft 365 (pp. 36–37), More Personal Computing (p. 35), Microsoft Cloud gross margin (p. 35), and nine-month cash flows (p. 44)."
+        }
+      ]
+    }
+  },
+  {
+    "name": "meta_part_i_item_2_fy2026_q3",
+    "group": "section_summary",
+    "question": "Summarize Part I, Item 2 (MD&A) of Meta Platforms' Form 10-Q for the quarter ended September 30, 2026, including management's explanation of the results and investment plans.",
+    "checks": {
+      "expected_tools": [
+        "read_filing_section"
+      ],
+      "expected_section": {
+        "ticker": "META",
+        "accession_number": "0001628280-26-066773",
+        "section_label": "Part I, Item 2"
+      }
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "verified_on": "2026-12-05",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+    },
+    "reference_solution": {
+      "usage": "Codex drafted these key points. The owner reviewed each one against the cited SEC section on 5 December 2026.",
+      "key_points": [
+        "Quarterly revenue grew 26% year over year as Meta delivered more ad impressions and earned a higher average price per ad.",
+        "Quarterly operating income fell 37% year over year as costs rose, including a $9.89 billion charge for the multistate attorneys general agreement and higher costs for infrastructure and third-party AI tokens.",
+        "Privacy rules and changes to mobile platforms limited ad targeting and measurement, prompting Meta to develop tools that use less personal data.",
+        "Reality Labs recorded a quarterly operating loss of about $4.13 billion, and Meta expected the segment to lose $18 billion to $19 billion from operations for the full year.",
+        "Meta expected 2026 capital spending of $135 billion to $145 billion to support AI and its core business, including investment in servers, data centers and networks."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm#idc9a4e4256b248b6ab65d43e8db42319_79",
+          "location": "Part I, Item 2. Revenue and advertising (p. 34), operating income and legal costs (p. 34), ad targeting and measurement (pp. 35–36), Reality Labs results and outlook (pp. 35, 37), and capital spending plans (pp. 37, 50)."
+        }
+      ]
+    }
+  }
+]

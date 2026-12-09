@@ -1,0 +1,15 @@
+# Install dependencies inside the image instead of copying the local environment.
+.venv/
+
+# Exclude generated Python files and local tool caches.
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/
+
+# Tests are not included in the backend runtime image.
+tests/
+
+# Provide real configuration at runtime instead of including it in the build.
+.env
+.env.local

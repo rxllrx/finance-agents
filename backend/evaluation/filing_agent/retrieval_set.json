@@ -1,0 +1,222 @@
+[
+  {
+    "name": "microsoft_headquarters_space_same_words",
+    "group": "same_words",
+    "ticker": "MSFT",
+    "accession_number": "0001193125-26-323660",
+    "query": "How many square feet of space does the company have in King County, Washington, and how much of it is owned?",
+    "expected_paragraph_numbers": [
+      512
+    ],
+    "reference_passage": "We have approximately 14 million square feet of space located in King County, Washington that is used for engineering, sales, marketing, and operations, among other general and administrative purposes. These facilities include approximately 12 million square feet of owned space situated on approximately 520 acres of land we own at our corporate headquarters, and approximately 2 million square feet of space we lease."
+  },
+  {
+    "name": "microsoft_headquarters_space_paraphrase",
+    "group": "paraphrase",
+    "ticker": "MSFT",
+    "accession_number": "0001193125-26-323660",
+    "query": "How much floor area does the company have in the region around its head office, and how much of that belongs to it rather than being rented?",
+    "expected_paragraph_numbers": [
+      512
+    ],
+    "reference_passage": "We have approximately 14 million square feet of space located in King County, Washington that is used for engineering, sales, marketing, and operations, among other general and administrative purposes. These facilities include approximately 12 million square feet of owned space situated on approximately 520 acres of land we own at our corporate headquarters, and approximately 2 million square feet of space we lease."
+  },
+  {
+    "name": "microsoft_security_officer_reporting_same_words",
+    "group": "same_words",
+    "ticker": "MSFT",
+    "accession_number": "0001193125-26-323660",
+    "query": "Who does the CISO report to?",
+    "expected_paragraph_numbers": [
+      507
+    ],
+    "reference_passage": "Our CISO leads the strategy, engineering, and operations of cybersecurity across the company, and reports to the EVP of Cloud + AI."
+  },
+  {
+    "name": "microsoft_security_officer_reporting_paraphrase",
+    "group": "paraphrase",
+    "ticker": "MSFT",
+    "accession_number": "0001193125-26-323660",
+    "query": "Which executive does the top information security officer answer to?",
+    "expected_paragraph_numbers": [
+      507
+    ],
+    "reference_passage": "Our CISO leads the strategy, engineering, and operations of cybersecurity across the company, and reports to the EVP of Cloud + AI."
+  },
+  {
+    "name": "nvidia_turnover_and_referrals_same_words",
+    "group": "same_words",
+    "ticker": "NVDA",
+    "accession_number": "0001045810-26-000021",
+    "query": "What was the turnover rate in fiscal year 2026, and what percent of new hires came from employee referrals?",
+    "expected_paragraph_numbers": [
+      190
+    ],
+    "reference_passage": "Our employees also help to surface top talent, with over 40 percent of our new hires in fiscal year 2026 coming from employee referrals. In fiscal year 2026, our turnover rate was 3.7 percent."
+  },
+  {
+    "name": "nvidia_turnover_and_referrals_paraphrase",
+    "group": "paraphrase",
+    "ticker": "NVDA",
+    "accession_number": "0001045810-26-000021",
+    "query": "What share of staff left the company in the latest year, and what share of new recruits were recommended by current staff?",
+    "expected_paragraph_numbers": [
+      190
+    ],
+    "reference_passage": "Our employees also help to surface top talent, with over 40 percent of our new hires in fiscal year 2026 coming from employee referrals. In fiscal year 2026, our turnover rate was 3.7 percent."
+  },
+  {
+    "name": "nvidia_research_investment_since_inception_same_words",
+    "group": "same_words",
+    "ticker": "NVDA",
+    "accession_number": "0001045810-26-000021",
+    "query": "How much has been invested in research and development since inception?",
+    "expected_paragraph_numbers": [
+      101
+    ],
+    "reference_passage": "We have invested over $76.7 billion in research and development since our inception, yielding inventions that are essential to modern computing."
+  },
+  {
+    "name": "nvidia_research_investment_since_inception_paraphrase",
+    "group": "paraphrase",
+    "ticker": "NVDA",
+    "accession_number": "0001045810-26-000021",
+    "query": "What is the total spending on R&D over the life of the company?",
+    "expected_paragraph_numbers": [
+      101
+    ],
+    "reference_passage": "We have invested over $76.7 billion in research and development since our inception, yielding inventions that are essential to modern computing."
+  },
+  {
+    "name": "meta_revenue_seasonality_same_words",
+    "group": "same_words",
+    "ticker": "META",
+    "accession_number": "0001628280-26-003942",
+    "query": "How does seasonality affect revenue between the third and fourth quarters and in the first quarter?",
+    "expected_paragraph_numbers": [
+      733
+    ],
+    "reference_passage": "We believe that this seasonality in both advertising revenue and RL consumer hardware sales affects our quarterly results, which generally reflect significant growth in revenue between the third and fourth quarters and a decline between the fourth and subsequent first quarters."
+  },
+  {
+    "name": "meta_revenue_seasonality_paraphrase",
+    "group": "paraphrase",
+    "ticker": "META",
+    "accession_number": "0001628280-26-003942",
+    "query": "How do sales usually change around the year-end holidays and in the months right after?",
+    "expected_paragraph_numbers": [
+      733
+    ],
+    "reference_passage": "We believe that this seasonality in both advertising revenue and RL consumer hardware sales affects our quarterly results, which generally reflect significant growth in revenue between the third and fourth quarters and a decline between the fourth and subsequent first quarters."
+  },
+  {
+    "name": "meta_severance_package_same_words",
+    "group": "same_words",
+    "ticker": "META",
+    "accession_number": "0001628280-26-003942",
+    "query": "What severance package do outgoing employees receive after layoffs and restructurings?",
+    "expected_paragraph_numbers": [
+      141
+    ],
+    "reference_passage": "We make it a priority to treat outgoing employees with respect and provide a generous severance package. For U.S. employees, that includes severance payments, payment for all remaining paid time off, and restricted stock unit vesting through their last day on payroll, as well as certain continuing coverage of the cost of healthcare for employees and their families, career services with an external vendor, and immigration support."
+  },
+  {
+    "name": "meta_severance_package_paraphrase",
+    "group": "paraphrase",
+    "ticker": "META",
+    "accession_number": "0001628280-26-003942",
+    "query": "What do workers who lose their jobs in cutbacks get when they leave?",
+    "expected_paragraph_numbers": [
+      141
+    ],
+    "reference_passage": "We make it a priority to treat outgoing employees with respect and provide a generous severance package. For U.S. employees, that includes severance payments, payment for all remaining paid time off, and restricted stock unit vesting through their last day on payroll, as well as certain continuing coverage of the cost of healthcare for employees and their families, career services with an external vendor, and immigration support."
+  },
+  {
+    "name": "netflix_compensation_choice_same_words",
+    "group": "same_words",
+    "ticker": "NFLX",
+    "accession_number": "0001065280-26-000034",
+    "query": "In what form can employees choose to receive their compensation?",
+    "expected_paragraph_numbers": [
+      97
+    ],
+    "reference_passage": "We aim generally to pay our employees at their personal top of market, and they generally are able to choose the form of their compensation between cash and stock options."
+  },
+  {
+    "name": "netflix_compensation_choice_paraphrase",
+    "group": "paraphrase",
+    "ticker": "NFLX",
+    "accession_number": "0001065280-26-000034",
+    "query": "What choices do staff get about how their pay is made up?",
+    "expected_paragraph_numbers": [
+      97
+    ],
+    "reference_passage": "We aim generally to pay our employees at their personal top of market, and they generally are able to choose the form of their compensation between cash and stock options."
+  },
+  {
+    "name": "netflix_membership_reporting_same_words",
+    "group": "same_words",
+    "ticker": "NFLX",
+    "accession_number": "0001065280-26-000034",
+    "query": "What does the company focus on after it discontinued the reporting of membership numbers?",
+    "expected_paragraph_numbers": [
+      310
+    ],
+    "reference_passage": "(1) During the year ended December 31, 2025, we discontinued the reporting of membership numbers, including average paying memberships and average monthly revenue per paying membership, focusing instead on revenue and operating margin as the primary financial metrics that we believe best represent our business performance."
+  },
+  {
+    "name": "netflix_membership_reporting_paraphrase",
+    "group": "paraphrase",
+    "ticker": "NFLX",
+    "accession_number": "0001065280-26-000034",
+    "query": "Now that the company no longer discloses subscriber counts, which measures does it focus on?",
+    "expected_paragraph_numbers": [
+      310
+    ],
+    "reference_passage": "(1) During the year ended December 31, 2025, we discontinued the reporting of membership numbers, including average paying memberships and average monthly revenue per paying membership, focusing instead on revenue and operating margin as the primary financial metrics that we believe best represent our business performance."
+  },
+  {
+    "name": "alphabet_extended_workforce_same_words",
+    "group": "same_words",
+    "ticker": "GOOGL",
+    "accession_number": "0001652044-26-000018",
+    "query": "Who makes up the company's extended workforce?",
+    "expected_paragraph_numbers": [
+      183
+    ],
+    "reference_passage": "The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce."
+  },
+  {
+    "name": "alphabet_extended_workforce_paraphrase",
+    "group": "paraphrase",
+    "ticker": "GOOGL",
+    "accession_number": "0001652044-26-000018",
+    "query": "Besides its own employees, what kinds of outside workers does the company rely on?",
+    "expected_paragraph_numbers": [
+      183
+    ],
+    "reference_passage": "The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce."
+  },
+  {
+    "name": "alphabet_assets_not_yet_in_service_same_words",
+    "group": "same_words",
+    "ticker": "GOOGL",
+    "accession_number": "0001652044-26-000018",
+    "query": "What are assets not yet in service, and what is the time frame from purchase to placement in service?",
+    "expected_paragraph_numbers": [
+      733
+    ],
+    "reference_passage": "Assets not yet in service are those that are not ready for their intended use, including assets in the process of construction or assembly, and consist primarily of technical infrastructure. The time frame from date of purchase to placement in service of these assets may extend from months to years."
+  },
+  {
+    "name": "alphabet_assets_not_yet_in_service_paraphrase",
+    "group": "paraphrase",
+    "ticker": "GOOGL",
+    "accession_number": "0001652044-26-000018",
+    "query": "What does the company count as equipment and buildings that are not ready to use yet, and how long can it take before they go into use?",
+    "expected_paragraph_numbers": [
+      733
+    ],
+    "reference_passage": "Assets not yet in service are those that are not ready for their intended use, including assets in the process of construction or assembly, and consist primarily of technical infrastructure. The time frame from date of purchase to placement in service of these assets may extend from months to years."
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "description": "Failure review of three trials of all 27 questions (#295, scope item 4): one failure category for every trial the automatic grader failed.",
+  "review_date": "2026-12-08",
+  "reviewer": "Drafted by Claude Code from the saved results. No trial failed, so there were no verdicts for the owner to confirm.",
+  "model": "claude-opus-5-5",
+  "commit": "865fbc9",
+  "results_file": "results/20261208T185022Z.jsonl",
+  "rules": {
+    "retrieval_miss": "The run did not find or read the filing, fact or passage that the answer needed.",
+    "wrong_reasoning": "The run read the right source but stated a wrong figure, period or conclusion.",
+    "wrong_citation": "The statement is right, but its citation or quotation does not support it or is missing.",
+    "missed_refusal": "The run answered a question it should have refused, or refused one it should have answered.",
+    "harness_limit": "The run was stopped by a limit or an error of the runner or the grader, not by the content of the answer."
+  },
+  "notes": [
+    "The five categories are the ones named in #281, scope item 4. Their one-line definitions are written here for the first time.",
+    "A trial is listed in trials only when the automatic grader failed it. This run has none.",
+    "Coverage of the 18 section_summary trials is not reviewed here; that is #296.",
+    "The result file is not in the repository (results/ is ignored)."
+  ],
+  "trials": [],
+  "summary": {
+    "questions": 27,
+    "trials_run": 81,
+    "trials_passed": 81,
+    "trials_failed": 0,
+    "questions_passing_all_three_trials": 27,
+    "failed_trials_by_category": {}
+  }
+}

@@ -1,0 +1,4 @@
+[lint]
+# Use the built-in rule set from the Ruff version pinned in requirements.txt.
+# Keep lint fixes out of Alembic's environment script and migration history.
+exclude = ["alembic/env.py", "alembic/versions/*.py"]

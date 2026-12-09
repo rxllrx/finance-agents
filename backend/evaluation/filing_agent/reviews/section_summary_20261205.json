@@ -1,0 +1,405 @@
+{
+  "description": "Human coverage review of the six section_summary questions (#281, scope item 4): whether each reference key point in questions.json is covered by the run's claims.",
+  "review_date": "2026-12-05",
+  "reviewer": "Drafted by Claude Code from the saved results. The owner confirmed the verdicts, including the borderline ones, on 5 December 2026.",
+  "model": "claude-opus-5-5 (the result files do not record the model name)",
+  "key_points_version": "questions.json as of commit d30543b",
+  "rules": {
+    "covered": "A claim states the core fact of the key point. The wording may differ, and a secondary figure or detail of the key point may be missing.",
+    "partly_covered": "A claim mentions the subject of the key point but leaves out a figure or a reason that the key point is mainly about, or covers only one of its two halves.",
+    "not_covered": "No claim states the subject of the key point.",
+    "coverage_passed": "At least three of the five key points are covered. A partly covered key point does not count."
+  },
+  "notes": [
+    "The answer field of each result holds only an introduction and the source list; the summary itself is in the claims, so the verdicts are based on the claim texts.",
+    "answer_excerpt is copied from the text of the first claim listed in claim_numbers.",
+    "The result files are not in the repository (results/ is ignored), so the excerpts are the only committed record of what the runs said."
+  ],
+  "trials": [
+    {
+      "name": "alphabet_item_7_fy2025",
+      "results_file": "results/20261205T200354Z.jsonl",
+      "trial_number": 1,
+      "automatic_grade_passed": true,
+      "failure_category": null,
+      "failure_note": null,
+      "section_reads": 2,
+      "paragraphs_read": 160,
+      "text_searches": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "verdict": "covered",
+          "claim_numbers": [
+            4,
+            1
+          ],
+          "answer_excerpt": "Google Search & other revenue rose $26.4 billion on higher query volume, more advertiser spending and better ad formats",
+          "note": "The 15% revenue growth is in claim 1."
+        },
+        {
+          "key_point_number": 2,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            1
+          ],
+          "answer_excerpt": "an increase in Google Cloud revenues of $15.5 billion, or 36%",
+          "note": "The 36% is stated; the driver, demand for Google Cloud Platform, is not."
+        },
+        {
+          "key_point_number": 3,
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ],
+          "answer_excerpt": "Operating income rose to $129,039 million and the operating margin held at 32%",
+          "note": "The 15% growth rate is not stated."
+        },
+        {
+          "key_point_number": 4,
+          "verdict": "covered",
+          "claim_numbers": [
+            5,
+            7
+          ],
+          "answer_excerpt": "expects technical infrastructure spending in 2026 to rise sharply from 2025",
+          "note": "Claim 7 gives the $91.4 billion; the 2024 figure of $52.5 billion is not stated."
+        },
+        {
+          "key_point_number": 5,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            7
+          ],
+          "answer_excerpt": "Operating cash flow was $164.7 billion",
+          "note": "Neither the increase from 2024 nor its reason is stated."
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true
+    },
+    {
+      "name": "nvidia_item_1a_fy2026",
+      "results_file": "results/20261205T200237Z.jsonl",
+      "trial_number": 1,
+      "automatic_grade_passed": true,
+      "failure_category": null,
+      "failure_note": null,
+      "section_reads": 1,
+      "paragraphs_read": 80,
+      "text_searches": 0,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ],
+          "answer_excerpt": "Competition may increase from rivals with greater resources and from customers that build their own solutions, which could lower prices or demand",
+          "note": ""
+        },
+        {
+          "key_point_number": 2,
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ],
+          "answer_excerpt": "Long manufacturing lead times and errors in forecasting demand have led to both product shortages and excess inventory",
+          "note": ""
+        },
+        {
+          "key_point_number": 3,
+          "verdict": "covered",
+          "claim_numbers": [
+            6
+          ],
+          "answer_excerpt": "Relying on third-party suppliers for manufacturing, and the risk of product defects, both weaken NVIDIA's control over its operations",
+          "note": "The quotation in the claim names quantity, quality, yields and delivery schedules."
+        },
+        {
+          "key_point_number": 4,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            7
+          ],
+          "answer_excerpt": "Revenue is concentrated among a limited number of partners, distributors and customers",
+          "note": "The 22% and 14% shares are not stated. The claim rests on the risk heading in the summary at the start of Item 1A; the detailed text is on page 23 and was not read."
+        },
+        {
+          "key_point_number": 5,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "answer_excerpt": "Complex laws and political actions, especially export restrictions, are a major regulatory risk",
+          "note": "Neither the H20 licensing requirement nor the $4.5 billion charge is stated. The detailed text is on page 26 and was not read."
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true
+    },
+    {
+      "name": "netflix_item_1a_fy2025",
+      "results_file": "results/20261205T200322Z.jsonl",
+      "trial_number": 1,
+      "automatic_grade_passed": true,
+      "failure_category": null,
+      "failure_note": null,
+      "section_reads": 2,
+      "paragraphs_read": 145,
+      "text_searches": 0,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            1,
+            2
+          ],
+          "answer_excerpt": "Netflix's growth depends on gaining new members to replace those who cancel and to add to its base",
+          "note": "Member retention and competition are both stated, but not that members leave when they do not see enough value in the service."
+        },
+        {
+          "key_point_number": 2,
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ],
+          "answer_excerpt": "Netflix's content commitments run for many years and are largely fixed, which limits its flexibility and could hurt its margins and liquidity if the business underperforms",
+          "note": ""
+        },
+        {
+          "key_point_number": 3,
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ],
+          "answer_excerpt": "The newer advertising business faces uncertainty, including whether Netflix can attract advertisers and build measurement tools",
+          "note": ""
+        },
+        {
+          "key_point_number": 4,
+          "verdict": "covered",
+          "claim_numbers": [
+            5
+          ],
+          "answer_excerpt": "Netflix relies on third-party cloud infrastructure that it cannot easily replace, so a disruption at Amazon Web Services would affect its operations",
+          "note": ""
+        },
+        {
+          "key_point_number": 5,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "answer_excerpt": "The WBD deal needs regulatory approval and might not close",
+          "note": "The approval risk is stated, with the $5.8 billion termination fee; the integration risk is not."
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true
+    },
+    {
+      "name": "micron_item_7_fy2026",
+      "results_file": "results/20261205T200425Z.jsonl",
+      "trial_number": 1,
+      "automatic_grade_passed": true,
+      "failure_category": null,
+      "failure_note": null,
+      "section_reads": 2,
+      "paragraphs_read": 152,
+      "text_searches": 0,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            3
+          ],
+          "answer_excerpt": "demand for memory and storage, driven by AI, grew faster than the industry could add supply, which pushed prices and margins higher in 2026",
+          "note": "Claim 3 gives the 256% revenue growth."
+        },
+        {
+          "key_point_number": 2,
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ],
+          "answer_excerpt": "Consolidated gross margin rose on higher selling prices, a better product mix and lower manufacturing costs",
+          "note": "The quotation in the claim gives 81% and 40%."
+        },
+        {
+          "key_point_number": 3,
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ],
+          "answer_excerpt": "Micron began signing multi-year strategic customer agreements with binding volume commitments",
+          "note": "The quotation says take-or-pay; the price floor and ceiling are not stated."
+        },
+        {
+          "key_point_number": 4,
+          "verdict": "not_covered",
+          "claim_numbers": [],
+          "answer_excerpt": "",
+          "note": "Claim 8 mentions heavy capacity investment only in passing; the new DRAM fabs in Idaho and New York are not stated."
+        },
+        {
+          "key_point_number": 5,
+          "verdict": "not_covered",
+          "claim_numbers": [],
+          "answer_excerpt": "",
+          "note": "Claims 6 and 7 give the cash balance and the customer deposits, not the operating cash flow."
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 0,
+      "not_covered_count": 2,
+      "coverage_passed": true
+    },
+    {
+      "name": "microsoft_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261205T200456Z.jsonl",
+      "trial_number": 1,
+      "automatic_grade_passed": true,
+      "failure_category": null,
+      "failure_note": null,
+      "section_reads": 2,
+      "paragraphs_read": 160,
+      "text_searches": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            5
+          ],
+          "answer_excerpt": "Revenue grew 18% in the quarter, and management credits growth in Microsoft Cloud",
+          "note": "Claim 5 gives the 20% growth in operating income."
+        },
+        {
+          "key_point_number": 2,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            6,
+            1
+          ],
+          "answer_excerpt": "Azure and other cloud services revenue grew 40% driven by demand for services across the platform",
+          "note": "The Azure half is stated; growth in revenue per user from E5 and Copilot is not."
+        },
+        {
+          "key_point_number": 3,
+          "verdict": "covered",
+          "claim_numbers": [
+            1
+          ],
+          "answer_excerpt": "More Personal Computing declined because hardware sales fell",
+          "note": "Growth in search advertising, which the decline outweighed, is not stated."
+        },
+        {
+          "key_point_number": 4,
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ],
+          "answer_excerpt": "the gross margin percentage fell because of spending on AI infrastructure and heavier AI product usage, partly offset by efficiency gains",
+          "note": "The quotation in the claim gives 66%."
+        },
+        {
+          "key_point_number": 5,
+          "verdict": "covered",
+          "claim_numbers": [
+            8
+          ],
+          "answer_excerpt": "operating cash flow rose as more cash came in from customers and less went to income taxes. Investing outflows rose mainly because of capital spending",
+          "note": "The quotation in the claim gives $127.5 billion."
+        }
+      ],
+      "covered_count": 4,
+      "partly_covered_count": 1,
+      "not_covered_count": 0,
+      "coverage_passed": true
+    },
+    {
+      "name": "meta_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261205T200525Z.jsonl",
+      "trial_number": 1,
+      "automatic_grade_passed": false,
+      "failure_category": "wrong_citation",
+      "failure_note": "The grader reported that claim 9 has no passed quotation check. Claim 9 states the quarter's capital expenditures of $34.91 billion and cites a paragraph of Part I, Item 2 that contains the amount; its check passed by the passage_amount method, but the claim has no quotation, which the section_summary grader requires of every claim. The amount is right, so this is the closest of the five categories; it could also be read as the grader being stricter than necessary.",
+      "section_reads": 1,
+      "paragraphs_read": 80,
+      "text_searches": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            4
+          ],
+          "answer_excerpt": "Total revenue rose to $64.60 billion, up 26% from a year earlier, because advertising revenue grew",
+          "note": "Claim 4 gives the 10% rise in ad impressions and the 14% rise in average price per ad."
+        },
+        {
+          "key_point_number": 2,
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ],
+          "answer_excerpt": "Operating income fell 37% to $12.99 billion, which management blames on higher costs",
+          "note": "The quotation in the claim gives the $9.89 billion charge."
+        },
+        {
+          "key_point_number": 3,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            5
+          ],
+          "answer_excerpt": "privacy rules, regulation and platform changes will keep hurting ad revenue, while it tries to offset this with heavy AI investment in ad tools",
+          "note": "The limits are stated; the response named is investment in AI, not tools that use less personal data."
+        },
+        {
+          "key_point_number": 4,
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            7
+          ],
+          "answer_excerpt": "Management expects Reality Labs operating losses of about $18 billion to $19 billion for the full year 2026",
+          "note": "The quarterly operating loss of about $4.13 billion is not stated."
+        },
+        {
+          "key_point_number": 5,
+          "verdict": "covered",
+          "claim_numbers": [
+            8
+          ],
+          "answer_excerpt": "management expects capital spending in a range of about $135 billion to $145 billion to support AI and the core business",
+          "note": ""
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true
+    }
+  ],
+  "summary": {
+    "questions_reviewed": 6,
+    "questions_passing_coverage": 6,
+    "key_points_covered": 19,
+    "key_points_partly_covered": 9,
+    "key_points_not_covered": 2,
+    "failed_trials_by_category": {
+      "wrong_citation": 1
+    }
+  }
+}

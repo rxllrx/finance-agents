@@ -1,0 +1,51 @@
+services:
+  database:
+    image: postgres:18
+    # Read initial database credentials from the private root .env file.
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in the root .env file}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in the root .env file}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+    # PostgreSQL 18 stores version-specific data beneath this directory.
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    # Expand these variables inside the container, not in Compose.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  backend:
+    image: filing-agent-backend
+    build:
+      context: ./backend
+    # Inject existing local credentials without copying the file into the image.
+    env_file:
+      - ./backend/.env
+    environment:
+      # Override the local database address with the Compose database service.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
+    depends_on:
+      database:
+        condition: service_healthy
+
+  frontend:
+    image: filing-agent-frontend
+    build:
+      context: ./frontend
+      # Next.js generates its forwarding rules during the production build.
+      args:
+        FASTAPI_BASE_URL: http://backend:8000
+    environment:
+      FASTAPI_BASE_URL: http://backend:8000
+    depends_on:
+      - backend
+    # Only expose the frontend, restricted to this machine.
+    ports:
+      - "127.0.0.1:3000:3000"
+
+# Keep database files when containers are recreated.
+volumes:
+  postgres_data:

@@ -1,0 +1,1038 @@
+{
+  "description": "Model coverage review of the 18 section_summary runs made after the summary instruction was changed (#303): whether each reference key point in questions.json is covered by the run's claims.",
+  "grader_model": "claude-opus-5-5",
+  "review_date": "2026-12-08",
+  "reviewer": "Every partly_covered verdict of the grader was read against the key point and the cited claims. Drafted by Claude Code; the owner confirmed the verdicts on 8 December 2026.",
+  "results_files": [
+    "results/20261208T203634Z.jsonl",
+    "results/20261208T203806Z.jsonl",
+    "results/20261208T203933Z.jsonl",
+    "results/20261208T204113Z.jsonl",
+    "results/20261208T204247Z.jsonl",
+    "results/20261208T204423Z.jsonl"
+  ],
+  "compared_with": "reviews/coverage_three_trials_20261208.json, the same six questions before the change",
+  "notes": [
+    "The runs used the summary instruction with the added rule \"make each point specific\" in backend/app/agents/filing_agent/prompts.py, which was not committed when the runs were made.",
+    "verdict, reason and claim_numbers are the grader's. reviewed_verdict is the verdict after the human review and exists only where the grader said partly_covered.",
+    "reviewed_covered_count and reviewed_coverage_passed count the reviewed verdict where there is one and the grader's verdict otherwise.",
+    "The key points were written before the change and the instruction was tuned with them in view.",
+    "The result files are not in the repository (results/ is ignored)."
+  ],
+  "rules": {
+    "covered": "A claim states the core fact of the key point. The wording may differ, and a secondary figure or detail of the key point may be missing.",
+    "partly_covered": "A claim mentions the subject of the key point but leaves out a figure or a reason that the key point is mainly about, or covers only one of its two halves.",
+    "not_covered": "No claim states the subject of the key point.",
+    "coverage_passed": "At least three of the five key points are covered. A partly covered key point does not count."
+  },
+  "trials": [
+    {
+      "name": "nvidia_item_1a_fy2026",
+      "results_file": "results/20261208T203634Z.jsonl",
+      "trial_number": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 2 states that customers building their own solutions and cheaper or better-featured competing products have lowered NVIDIA's selling prices or demand.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states that long lead times force NVIDIA to commit to supply before knowing demand, and that misjudging demand can cause shortages or excess inventory, write-downs and cancellation penalties.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 3 covers lead times and supply commitments, and claim 6 mentions suppliers reimbursing costs, but no claim says NVIDIA relies on third-party manufacturers for wafers, packaging and testing or that this limits its control over capacity, yields and delivery schedules.",
+          "verdict": "not_covered",
+          "claim_numbers": []
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 7 states that two direct customers made up 22% and 14% of fiscal 2026 revenue and that losing a large customer would harm results.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 8 says export controls left NVIDIA with excess H20 inventory, but it gives neither the $4.5 billion charge nor the first-quarter fiscal 2026 timing that the key point centers on.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 1,
+      "not_covered_count": 1,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "nvidia_item_1a_fy2026",
+      "results_file": "results/20261208T203634Z.jsonl",
+      "trial_number": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states that rivals' products may be cheaper or work better, which has led to lower demand or prices, and that some customers are building their own chips.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 2 states NVIDIA builds inventory and secures supply before demand is known, and that misjudging demand can lead to write-downs, cancellation penalties or price cuts, which matches the core of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 4 states that NVIDIA relies on outside foundries and does not make its own wafers or do its own assembly, testing or packaging, which reduces its control over capacity, yields and delivery.",
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 6 states that two direct customers accounted for 22% and 14% of fiscal 2026 revenue and notes concentration risk, including that orders can be cancelled on short notice.",
+          "verdict": "covered",
+          "claim_numbers": [
+            6
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 7 states that the US began requiring licenses for H20 exports to China, leading to a $4.5 billion charge in Q1 fiscal 2026 for excess H20 inventory and purchase obligations; it omits only the minor 'other destinations' detail.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        }
+      ],
+      "covered_count": 5,
+      "partly_covered_count": 0,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 5,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "nvidia_item_1a_fy2026",
+      "results_file": "results/20261208T203634Z.jsonl",
+      "trial_number": 3,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 6 states that competition could cut prices, demand and market share and that customers have in-house development capabilities, which covers both halves of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            6
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states that long manufacturing lead times and wrong demand estimates can cause shortages or excess inventory, write-downs and cancellation penalties, which is the core of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 4 states NVIDIA relies on outside foundries and subcontractors for wafer manufacturing, which reduces its control over quantity, quality, yields and delivery schedules; it does not name packaging and testing explicitly, but that is a minor detail.",
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 2 states that two direct customers made up 22% and 14% of fiscal 2026 revenue and that losing a large customer would hurt results.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 1 states that the new license rules on H20 chips for China led to a $4.5 billion charge in Q1 fiscal 2026 for excess inventory and purchase obligations, which is the core of the key point; only the \"other destinations\" detail is missing.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1
+          ]
+        }
+      ],
+      "covered_count": 5,
+      "partly_covered_count": 0,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 5,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "netflix_item_1a_fy2025",
+      "results_file": "results/20261208T203806Z.jsonl",
+      "trial_number": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 says members may cancel because they dislike the content or prefer a competitor, and claim 2 describes the competing entertainment options, which together capture the core risk even without explicitly framing it as value for the subscription price.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states that the multiyear, largely fixed content commitments cannot be cut quickly and could hurt margins and cash flow, and claim 1 ties fixed content costs to slower growth.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3,
+            1
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "No claim discusses risks of the advertising business, such as failing to attract advertisers or measure ad performance; claim 1 mentions only member dislike of ads.",
+          "verdict": "not_covered",
+          "claim_numbers": []
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 6 says Netflix runs the vast majority of its computing on AWS, depends heavily on it, and cannot easily replace it, and it ties outages to disruption of the service.",
+          "verdict": "covered",
+          "claim_numbers": [
+            6
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 5 states that the WBD streaming and studios acquisition may be delayed or blocked by regulators or prove hard to integrate, which is the core of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            5
+          ]
+        }
+      ],
+      "covered_count": 4,
+      "partly_covered_count": 0,
+      "not_covered_count": 1,
+      "coverage_passed": true,
+      "reviewed_covered_count": 4,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "netflix_item_1a_fy2025",
+      "results_file": "results/20261208T203806Z.jsonl",
+      "trial_number": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 says Netflix must replace cancellations and that members can choose from many rival forms of entertainment, but it omits the key reason that members may leave if they no longer see the programming as worth the subscription price.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            1
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 2 states that content commitments run for several years at largely fixed cost, so margins and cash can suffer if growth falls short, which matches the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 3 states that ad revenue may not grow as expected and that it depends on winning and keeping advertisers and on measurement tools, which captures the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 4 says Netflix runs the vast majority of its computing on AWS and cannot easily switch providers, and it ties this to the surrounding risk of outages disrupting the service, which matches the core of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 6 says the WBD acquisition needs regulatory approval and may not close as expected or at all, but it does not mention integration difficulties reducing the deal's benefits.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            6
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "netflix_item_1a_fy2025",
+      "results_file": "results/20261208T203806Z.jsonl",
+      "trial_number": 3,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 says competition from other entertainment could hurt member retention, but it omits the key point's main reason: members leaving if they no longer see the programming as worth the subscription price.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            1
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 2 states that Netflix's multi-year content commitments are largely fixed, limiting its ability to cut costs if growth falls short, which captures the core point; the explicit strain on margins and cash flow is not spelled out.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2,
+            5
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 3 states that advertising revenue may not grow as expected and that the ad business depends on attracting advertisers and on measurement tools, which is the core of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 4 states that Netflix runs the vast majority of its computing on AWS and cannot easily replace it, and that a disruption could hurt the service.",
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 7 states that the WBD deal needs regulatory approval and may be delayed, blocked or approved only with conditions, and that integration difficulties could prevent the expected synergies, which matches both halves of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7,
+            6
+          ]
+        }
+      ],
+      "covered_count": 4,
+      "partly_covered_count": 1,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 4,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "alphabet_item_7_fy2025",
+      "results_file": "results/20261208T203933Z.jsonl",
+      "trial_number": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 15% revenue growth and that the $26.4 billion Search & other increase came mainly from more search queries and higher advertiser spending.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 1 states Google Cloud revenue rose $15.5 billion, or 36%, but omits the driver, which is demand for Google Cloud Platform's infrastructure and platform services.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            1
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 3 states operating income of $129,039 million and that the operating margin stayed at 32%, but it omits the 15% growth figure, which is only a secondary detail.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 6 states the capex increase from $52.5 billion to $91.4 billion and management's expectation of significantly increasing technical infrastructure investment in 2026, which captures the core fact even without itemizing servers, networks and data centers.",
+          "verdict": "covered",
+          "claim_numbers": [
+            6
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 7 states 2025 operating cash flow of $164.7 billion but omits the increase from $125.3 billion in 2024 and the reason (higher customer receipts outweighing higher cash costs).",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            7
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "alphabet_item_7_fy2025",
+      "results_file": "results/20261208T203933Z.jsonl",
+      "trial_number": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 15% revenue growth and claim 2 states the $26.4 billion Google Search & other increase, driven by more search queries and higher advertiser spending.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 1 gives the 36% Cloud revenue increase and claim 3 says growth came mainly from Google Cloud Platform, though the specific infrastructure and platform services demand is not detailed.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "No claim states total operating income of $129.0 billion, its 15% growth, or the 32% operating margin; claims cover only segment operating income and expense lines.",
+          "verdict": "not_covered",
+          "claim_numbers": []
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 7 states 2025 capital expenditures of $91.4 billion, mostly for technical infrastructure, and a significant planned increase in 2026; it omits the prior-year $52.5 billion comparison, which is a secondary figure.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 8 gives the $164.7 billion of 2025 operating cash flow but omits the increase from $125.3 billion in 2024 and the reason (higher customer receipts outweighing higher cash costs).",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 1,
+      "not_covered_count": 1,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "alphabet_item_7_fy2025",
+      "results_file": "results/20261208T203933Z.jsonl",
+      "trial_number": 3,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 15% revenue growth, and claim 2 states that Google Search & other grew $26.4 billion on higher search queries and advertiser spending.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 1 states that Google Cloud revenue rose 36% but omits the driver, demand for GCP infrastructure and platform services.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            1,
+            5
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 4 gives operating income of $129,039 million, up 15% from $112,390 million per the quoted table, and a 32% operating margin unchanged from 2024.",
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 7 states capex of $91.4 billion and the expected significant increase in technical infrastructure investment in 2026, but it omits the prior-year $52.5 billion figure, which is a secondary detail.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 8 states operating cash flow of $164.7 billion but omits the increase from $125.3 billion in 2024 and the reason (higher customer receipts outweighing higher cash costs).",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "micron_item_7_fy2026",
+      "results_file": "results/20261208T204113Z.jsonl",
+      "trial_number": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states that AI-driven data-center demand outpaced supply and raised prices, and claim 2 gives the 256% revenue increase driven by higher DRAM and NAND average selling prices.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states the gross margin rise from 40% to 81%, driven primarily by higher average selling prices, with favorable mix and manufacturing cost reductions also helping.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 5 states the multi-year take-or-pay agreements with binding volume commitments but omits the price floor and ceiling terms, a secondary detail.",
+          "verdict": "covered",
+          "claim_numbers": [
+            5
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 7 mentions funding new fabs in Idaho and New York but does not say they are DRAM fabs, that they are not yet producing wafers, or that they target expected demand in the second half of the decade.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            7
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 6 gives fiscal 2026 operating cash flow of $89,675 million but omits the prior-year $17.5 billion comparison and the drivers (higher earnings and higher operating liabilities).",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            6
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "micron_item_7_fy2026",
+      "results_file": "results/20261208T204113Z.jsonl",
+      "trial_number": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states AI-driven demand outpaced supply and raised pricing, and claim 2 gives the 256% revenue increase driven by DRAM and NAND price rises.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states that gross margin rose from 40% to 81%, driven primarily by higher average selling prices, with favorable mix and manufacturing cost reductions also contributing.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 6 states the multi-year take-or-pay agreements with binding volume commitments but omits that most agreements set a price floor and ceiling.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            6
+          ],
+          "reviewed_verdict": "covered",
+          "review_note": "The claim states the multi-year take-or-pay agreements with binding volume commitments; the price floor and ceiling are treated as a secondary detail, as in the human reviews of 5 and 8 December 2026."
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 8 notes capex funds new fabs in Idaho and New York, but it omits that they are DRAM fabs not yet producing wafers and built to meet expected late-decade memory demand.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 7 gives operating cash flow of $89,675 million, but it omits the prior-year $17.5 billion and the drivers (higher earnings and operating liabilities).",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            7
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 2,
+      "partly_covered_count": 3,
+      "not_covered_count": 0,
+      "coverage_passed": false,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "micron_item_7_fy2026",
+      "results_file": "results/20261208T204113Z.jsonl",
+      "trial_number": 3,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claims 1 and 2 together state that AI-driven demand outpaced supply and lifted DRAM and NAND pricing, and that revenue rose 256% on higher average selling prices.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states the gross margin rose from 40% to 81%, driven mainly by higher average selling prices and helped by favorable mix and lower manufacturing costs.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 7 states that Micron signed multi-year take-or-pay strategic customer agreements committing customers to specific volumes, and its reference to agreements with price bands and floor prices conveys the floor-and-ceiling structure.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "No claim mentions the new DRAM fab construction in Idaho or New York or capacity plans for later in the decade; capex figures alone do not state this subject.",
+          "verdict": "not_covered",
+          "claim_numbers": []
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 8 gives operating cash flow of $89,675 million but omits the prior-year $17.5 billion comparison and the drivers (higher earnings, increase in operating liabilities).",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 1,
+      "not_covered_count": 1,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "microsoft_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261208T204247Z.jsonl",
+      "trial_number": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 18% revenue increase driven by Microsoft Cloud growth, and claim 2 states the 20% rise in operating income, so both halves of the key point are present.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 5 states Azure and other cloud services grew 40%, and claim 6 states that Microsoft 365 E5 and Copilot drove growth in revenue per user in Microsoft 365 Commercial cloud, so both halves of the key point are present.",
+          "verdict": "covered",
+          "claim_numbers": [
+            5,
+            6
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 7 states that More Personal Computing revenue fell because lower hardware sales outweighed growth in Search advertising, and adds the gaming and Xbox hardware declines.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 3 states the Microsoft Cloud gross margin percentage fell to 66% because of AI infrastructure investment and growing AI usage, partly offset by efficiency gains.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 9 states that operating cash flow rose to $127.5 billion over the nine months, and claim 10 attributes most of the rise in investing cash outflow to a $32.7 billion increase in additions to property and equipment, so both halves of the key point are covered.",
+          "verdict": "covered",
+          "claim_numbers": [
+            9,
+            10
+          ]
+        }
+      ],
+      "covered_count": 5,
+      "partly_covered_count": 0,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 5,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "microsoft_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261208T204247Z.jsonl",
+      "trial_number": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 2 states revenue rose 18% driven by Microsoft Cloud growth, and claim 4 states operating income rose 20%.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2,
+            4
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 6 states Azure and other cloud services revenue grew 40%, but no claim mentions E5 and Copilot lifting revenue per user in Microsoft 365 Commercial cloud.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            6
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 7 states that More Personal Computing revenue declined, with gaming and Xbox hardware drops partly offset by search advertising growth, and claim 2 mentions lower hardware sales, which together capture the core fact even though device sales are not named specifically.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7,
+            2
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 3 states Microsoft Cloud gross margin percentage decreased to 66% driven by AI infrastructure investments and growing AI usage; the offsetting efficiency gains detail is secondary.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 8 states that nine-month operating cash flow rose to $127.5 billion and that the increase in cash used in investing came mainly from a $32.7 billion increase in additions to property and equipment.",
+          "verdict": "covered",
+          "claim_numbers": [
+            8
+          ]
+        }
+      ],
+      "covered_count": 4,
+      "partly_covered_count": 1,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 4,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "microsoft_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261208T204247Z.jsonl",
+      "trial_number": 3,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 18% revenue increase driven by Microsoft Cloud growth, and claim 6 states the 20% operating income increase.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            6
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states Azure and other cloud services grew 40%, but no claim mentions E5 and Copilot lifting revenue per user in Microsoft 365 Commercial cloud.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            3,
+            1
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 3,
+          "reason": "No claim mentions More Personal Computing revenue, devices, gaming hardware, or search advertising.",
+          "verdict": "not_covered",
+          "claim_numbers": []
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 4 states the Microsoft Cloud gross margin fell to 66% due to AI infrastructure investment and growing AI usage, partly offset by efficiency gains.",
+          "verdict": "covered",
+          "claim_numbers": [
+            4
+          ]
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 8 states operating cash flow rose to $127.5 billion for the nine months and that a $32.7 billion increase in property and equipment additions made up most of the $42.6 billion rise in investing cash use.",
+          "verdict": "covered",
+          "claim_numbers": [
+            8
+          ]
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 1,
+      "not_covered_count": 1,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "meta_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261208T204423Z.jsonl",
+      "trial_number": 1,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 gives the 26% revenue growth attributed to advertising, and claim 2 supplies the drivers of higher ad impressions and a higher average price per ad.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1,
+            2
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 3 states the 37% drop in operating income to $12.99 billion driven by higher costs, including the $9.89 billion attorneys general charge and higher infrastructure and third-party AI token costs.",
+          "verdict": "covered",
+          "claim_numbers": [
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 6 states that regulatory and platform limits on ad targeting (European privacy rules, Apple iOS changes) hurt advertising and that Meta is responding with privacy-enhancing ad technology, which captures the core of the key point.",
+          "verdict": "covered",
+          "claim_numbers": [
+            6
+          ]
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 8 gives the full-year Reality Labs loss outlook of $18\u201319 billion but cites a nine-month $12.78 billion figure rather than the quarterly $4.13 billion loss.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 9 states the expected 2026 capex of $135\u2013145 billion to support AI efforts and the core business, omitting only the secondary detail on servers, data centers and networks.",
+          "verdict": "covered",
+          "claim_numbers": [
+            9
+          ]
+        }
+      ],
+      "covered_count": 4,
+      "partly_covered_count": 1,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 4,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "meta_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261208T204423Z.jsonl",
+      "trial_number": 2,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 26% revenue growth and attributes it to more ad impressions (up 10%) and a higher average price per ad (up 14%).",
+          "verdict": "covered",
+          "claim_numbers": [
+            1
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 2 states the 37% drop in operating income driven by higher costs, including the $9.89 billion attorneys general charge, infrastructure expenses and third-party AI token costs.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 9 mentions regulatory and platform changes weighing on advertising revenue, but it does not say they limited ad targeting and measurement or that Meta is developing tools that use less personal data.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            9
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 8 states the expected full-year 2026 Reality Labs operating loss of $18 to $19 billion, but it gives only a nine-month figure of $12.78 billion and omits the roughly $4.13 billion quarterly loss.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 7 states the $135\u2013145 billion 2026 capex expectation and links the spending to AI efforts and the core business, but it omits the server, data center and network detail, which is secondary.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7,
+            6
+          ]
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    },
+    {
+      "name": "meta_part_i_item_2_fy2026_q3",
+      "results_file": "results/20261208T204423Z.jsonl",
+      "trial_number": 3,
+      "key_points": [
+        {
+          "key_point_number": 1,
+          "reason": "Claim 1 states the 26% year-over-year revenue growth and attributes it to a 10% rise in ad impressions and a 14% rise in average price per ad.",
+          "verdict": "covered",
+          "claim_numbers": [
+            1
+          ]
+        },
+        {
+          "key_point_number": 2,
+          "reason": "Claim 2 states operating income fell 37% because costs rose, driven by the $9.89 billion attorneys general charge, infrastructure costs and third-party AI token costs.",
+          "verdict": "covered",
+          "claim_numbers": [
+            2,
+            3
+          ]
+        },
+        {
+          "key_point_number": 3,
+          "reason": "Claim 9 notes that regulation and mobile operating system changes limit ad targeting and hurt advertising revenue, but it does not mention measurement or Meta's development of tools that use less personal data.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            9
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 4,
+          "reason": "Claim 8 gives the full-year Reality Labs operating loss outlook of $18\u201319 billion but cites a nine-month figure rather than the roughly $4.13 billion quarterly loss, so it covers only one of the key point's two halves.",
+          "verdict": "partly_covered",
+          "claim_numbers": [
+            8
+          ],
+          "reviewed_verdict": "partly_covered"
+        },
+        {
+          "key_point_number": 5,
+          "reason": "Claim 7 states the $135\u2013145 billion 2026 capex expectation to support AI and the core business, omitting only the secondary detail on servers, data centers and networks.",
+          "verdict": "covered",
+          "claim_numbers": [
+            7
+          ]
+        }
+      ],
+      "covered_count": 3,
+      "partly_covered_count": 2,
+      "not_covered_count": 0,
+      "coverage_passed": true,
+      "reviewed_covered_count": 3,
+      "reviewed_coverage_passed": true
+    }
+  ],
+  "summary": {
+    "trials_graded": 18,
+    "grader_verdicts": {
+      "covered": 63,
+      "partly_covered": 22,
+      "not_covered": 5
+    },
+    "partly_covered_verdicts_reviewed": 22,
+    "changed_to_covered": 1,
+    "trials_passing_coverage_grader_only": 17,
+    "trials_passing_coverage_after_review": 18,
+    "trials_passing_coverage_after_review_by_question": {
+      "nvidia_item_1a_fy2026": 3,
+      "netflix_item_1a_fy2025": 3,
+      "alphabet_item_7_fy2025": 3,
+      "micron_item_7_fy2026": 3,
+      "microsoft_part_i_item_2_fy2026_q3": 3,
+      "meta_part_i_item_2_fy2026_q3": 3
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "reference_method": "Read on 2026-12-05 by Claude Code, not by the repository owner. Each filing's primary document was downloaded from the SEC archive and converted to plain text with macOS textutil, which shares no code with the project's paragraph extraction or section splitting. The boundaries were then read from that text. The owner should spot-check them on sec.gov.",
+  "text_rule": "Each text is the opening words of a paragraph as a reader sees it. The first paragraph of a section is its Item heading. The last paragraph is the last line of content before the next Item heading, not a page number or a page header.",
+  "filings": [
+    {
+      "ticker": "MSFT",
+      "central_index_key": "789019",
+      "accession_number": "0001193125-26-323660",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "sections": {
+        "Item 1A": {
+          "first_paragraph_text": "ITEM 1A. RISK FACTORS",
+          "last_paragraph_text": "Our business depends on our ability to attract and retain talented employees. Our business is based on successfully attracting"
+        },
+        "Item 7": {
+          "first_paragraph_text": "ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+          "last_paragraph_text": "Corporate Vice President and Chief Accounting Officer"
+        }
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "central_index_key": "1045810",
+      "accession_number": "0001045810-26-000021",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+      "sections": {
+        "Item 1A": {
+          "first_paragraph_text": "Item 1A. Risk Factors",
+          "last_paragraph_text": "The anti-takeover provisions of the Delaware General Corporation Law may discourage, delay, or prevent a change in control."
+        },
+        "Item 7": {
+          "first_paragraph_text": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "last_paragraph_text": "Refer to Note 1 of the Notes to the Consolidated Financial Statements in Part IV, Item 15 of this Annual Report on Form 10-K for a discussion of adoption of new and"
+        }
+      }
+    },
+    {
+      "ticker": "META",
+      "central_index_key": "1326801",
+      "accession_number": "0001628280-26-003942",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "sections": {
+        "Item 1A": {
+          "first_paragraph_text": "Item 1A. Risk Factors",
+          "last_paragraph_text": "certain litigation against us can only be brought in Delaware."
+        },
+        "Item 7": {
+          "first_paragraph_text": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "last_paragraph_text": "For information on recently issued accounting pronouncements, see Note 1"
+        }
+      }
+    },
+    {
+      "ticker": "NFLX",
+      "central_index_key": "1065280",
+      "accession_number": "0001065280-26-000034",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm",
+      "sections": {
+        "Item 1A": {
+          "first_paragraph_text": "Item 1A. Risk Factors",
+          "last_paragraph_text": "The success of the WBD transaction will depend, in part, on our ability to successfully integrate the acquired businesses"
+        },
+        "Item 7": {
+          "first_paragraph_text": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+          "last_paragraph_text": "The information set forth under Note 1 to the consolidated financial statements under the caption"
+        }
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "central_index_key": "1652044",
+      "accession_number": "0001652044-26-000018",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+      "sections": {
+        "Item 1A": {
+          "first_paragraph_text": "ITEM 1A. RISK FACTORS",
+          "last_paragraph_text": "We believe that our corporate culture fosters innovation, creativity, and teamwork."
+        },
+        "Item 7": {
+          "first_paragraph_text": "ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+          "last_paragraph_text": "We evaluate, on a regular basis, developments in our legal matters that could affect the amount of liability that has been previously accrued"
+        }
+      }
+    },
+    {
+      "ticker": "MU",
+      "central_index_key": "723125",
+      "accession_number": "0000723125-26-000023",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+      "sections": {
+        "Item 1A": {
+          "first_paragraph_text": "ITEM 1A. RISK FACTORS",
+          "last_paragraph_text": "Future dividends, if any, and their timing and amount, may be affected by, among other factors: our financial condition"
+        },
+        "Item 7": {
+          "first_paragraph_text": "ITEM 7. MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS",
+          "last_paragraph_text": "See Item 8. Financial Statements and Supplementary Data, Notes to Consolidated Financial Statements, Note 3. Recently Issued Accounting Standards."
+        }
+      }
+    }
+  ]
+}
