@@ -1,14 +1,19 @@
-# Filing agent
+# Finance agents
 
-An agent that answers questions about what US-listed companies reported in
-their SEC filings. It reads public SEC EDGAR data with six read-only tools,
-writes an answer made of separate claims, and checks every claim against the
-evidence it cites before the answer is shown.
+Agents for financial research on public data. The repository holds one agent
+so far, the filing agent.
 
 This is a personal learning project. It is not investment advice, and it is
 not affiliated with the SEC.
 
-## How it works
+## Filing agent
+
+The filing agent answers questions about what US-listed companies reported in
+their SEC filings. It reads public SEC EDGAR data with six read-only tools,
+writes an answer made of separate claims, and checks every claim against the
+evidence it cites before the answer is shown.
+
+### How it works
 
 One question passes through a small LangGraph graph in
 `backend/app/agents/filing_agent/`:
@@ -45,7 +50,7 @@ filing is downloaded and split once.
 | `backend/app/services/` | SEC caches, filing paragraph and section extraction |
 | `backend/evaluation/filing_agent/` | Evaluation questions, the scripts that run and grade them, saved reviews |
 | `backend/experiment/filing_agent_demo.py` | Ask one question from the terminal |
-| `frontend/` | Next.js page at `/agent` that streams the steps and shows the checked answer |
+| `frontend/` | Next.js app; the filing agent's page at `/agent` streams the steps and shows the checked answer |
 
 ## Requirements
 

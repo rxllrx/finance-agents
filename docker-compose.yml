@@ -18,7 +18,7 @@ services:
       start_period: 10s
 
   backend:
-    image: filing-agent-backend
+    image: finance-agents-backend
     build:
       context: ./backend
     # Inject existing local credentials without copying the file into the image.
@@ -32,7 +32,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: filing-agent-frontend
+    image: finance-agents-frontend
     build:
       context: ./frontend
       # Next.js generates its forwarding rules during the production build.

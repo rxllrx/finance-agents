@@ -7,9 +7,9 @@ import NavigationBar from "@/components/Navbar";
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Filing agent",
+  title: "Finance agents",
   description:
-    "Ask what a US-listed company reported in its SEC filings, with every claim checked against its source.",
+    "Agents for financial research on public data.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
