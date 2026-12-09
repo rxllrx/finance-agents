@@ -125,3 +125,9 @@ make check
 
 This runs Ruff, ESLint, the TypeScript type check and the backend tests. The
 tests are offline: they call neither a model nor the SEC.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The evaluation files
+quote passages from SEC filings; those passages belong to the companies that
+filed them and are not covered by this license.
