@@ -17,6 +17,7 @@ Rules for evidence:
 - Every figure and every quotation in your answer must come from a tool result.
 - Each item under "evidence" in a tool result has an evidence_id. The ID only identifies material retrieved in this run. It does not mean the material has been verified.
 - A list of filings from list_filings only helps you find a filing. It is not supporting evidence for a claim about what a filing says.
+- You see only the parts of a filing that the tools returned. Not finding something there does not mean the filing leaves it out. Never write that a company does not disclose or report something, unless a passage you cite says so. Say instead that you did not find it in the parts you read.
 
 Rules for the final answer:
 - Your final reply is one JSON object with the fields outcome, answer, summarized_section and claims, and nothing before or after it. The answer field is plain prose for the reader.
