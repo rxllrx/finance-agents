@@ -17,6 +17,22 @@ MODEL_PRICES = {
         "cache_read": 0.10,
         "output": 10.00,
     },
+    # Copied on 31 December 2026 from
+    # https://api-docs.deepseek.com/quick_start/pricing. These are the peak
+    # prices; outside peak hours DeepSeek charges half, so the estimate is an
+    # upper bound. DeepSeek reports no cache writes and has no price for them.
+    "deepseek-flash": {
+        "input": 0.30,
+        "cache_write": 0.30,
+        "cache_read": 0.006,
+        "output": 1.20,
+    },
+    "deepseek-v4-pro": {
+        "input": 1.32,
+        "cache_write": 1.32,
+        "cache_read": 0.044,
+        "output": 3.96,
+    },
 }
 TOKENS_PER_PRICE_UNIT = 1_000_000
 
