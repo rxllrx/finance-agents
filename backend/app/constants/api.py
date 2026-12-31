@@ -17,3 +17,7 @@ FILING_AGENT_PATH = "/api/filing-agent/questions"
 FILING_AGENT_STREAM_PATH = FILING_AGENT_PATH + "/stream"
 FILING_AGENT_RUNS_PATH = "/api/filing-agent/runs"
 FILING_AGENT_RUN_PATH = FILING_AGENT_RUNS_PATH + "/{run_identifier}"
+FILING_AGENT_CONVERSATIONS_PATH = "/api/filing-agent/conversations"
+FILING_AGENT_CONVERSATION_PATH = (
+    FILING_AGENT_CONVERSATIONS_PATH + "/{thread_identifier}"
+)

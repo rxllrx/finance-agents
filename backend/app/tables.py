@@ -74,6 +74,9 @@ single_agent_runs = Table(
     Column("run_identifier", BigInteger, primary_key=True, autoincrement=True),
     # Null for a run started from a script, which no user owns.
     Column("owner_username", Text, nullable=True),
+    # The thread the run belongs to: the runs of one conversation share it.
+    # Null for runs saved before this column existed.
+    Column("thread_identifier", Text, nullable=True),
     # Null when the run failed before it produced an answer.
     Column("result_snapshot", JSONB(none_as_null=True), nullable=True),
     Column("question", Text, nullable=False),

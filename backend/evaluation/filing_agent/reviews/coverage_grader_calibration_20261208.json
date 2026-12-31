@@ -1,5 +1,5 @@
 {
-  "description": "Model coverage review of section_summary runs (#296): whether each reference key point in questions.json is covered by the run's claims.",
+  "description": "Model coverage review of section_summary runs: whether each reference key point in questions.json is covered by the run's claims.",
   "grader_model": "claude-opus-5-5",
   "rules": {
     "covered": "A claim states the core fact of the key point. The wording may differ, and a secondary figure or detail of the key point may be missing.",

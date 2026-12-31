@@ -260,6 +260,7 @@ class FilingClaimCheckStatistics(CamelCaseModel):
 
 class FilingAgentQuestionRequest(CamelCaseModel):
     question: str = Field(min_length=3, max_length=500)
+    thread_identifier: str | None = None
 
 
 class FilingAgentRunStep(CamelCaseModel):
@@ -294,6 +295,7 @@ class FilingAgentRunResponse(FilingAgentRunSnapshot):
     """The snapshot plus the identifier of its saved row."""
 
     run_identifier: int
+    thread_identifier: str | None = None
 
 
 class SavedFilingAgentRun(CamelCaseModel):
@@ -304,6 +306,23 @@ class SavedFilingAgentRun(CamelCaseModel):
     result: FilingAgentRunResponse | None
 
 
+class SavedFilingAgentConversationTurn(CamelCaseModel):
+    """One finished question of a conversation and its result."""
+
+    question: str
+    result: FilingAgentRunResponse
+
+
+class SavedFilingAgentConversation(CamelCaseModel):
+    """All finished turns of one thread, oldest first."""
+
+    thread_identifier: str
+    turns: list[SavedFilingAgentConversationTurn]
+    # True when a follow-up can still join the thread: its latest run finished
+    # and the checkpointer still has the thread.
+    can_continue: bool
+
+
 class SavedFilingAgentRunSummary(CamelCaseModel):
     """One row of the recent-runs list; failed runs are not listed."""
 
@@ -312,3 +331,18 @@ class SavedFilingAgentRunSummary(CamelCaseModel):
     created_at: datetime
     status: Literal["completed", "refused"]
     outcome: Literal["answered", "not_found", "refused", "limit_reached"]
+
+
+class SavedFilingAgentConversationSummary(CamelCaseModel):
+    """One row of the conversations list: the runs of the user that share a thread.
+
+    A run saved without a thread identifier is a conversation of its own, with
+    one question. Failed and stopped runs are not counted.
+    """
+
+    thread_identifier: str | None
+    first_question: str
+    question_count: int
+    latest_question_at: datetime
+    latest_run_identifier: int
+    latest_outcome: Literal["answered", "not_found", "refused", "limit_reached"]

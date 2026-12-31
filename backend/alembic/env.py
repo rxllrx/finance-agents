@@ -1,3 +1,6 @@
+from collections.abc import Mapping
+from typing import Any
+
 from logging.config import fileConfig
 
 from alembic import context
@@ -24,6 +27,21 @@ target_metadata = metadata
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
+
+
+def include_name(
+    name: str | None, type_: str, parent_names: Mapping[Any, str | None]
+) -> bool:
+    """Tell autogenerate which database objects to compare; False leaves one out.
+
+    The LangGraph checkpointer creates and upgrades its own tables with setup()
+    (app/agents/filing_agent/thread_store.py). No model describes them, so
+    autogenerate would otherwise propose dropping them. Their names all start
+    with "checkpoint"; a table of this project must not use that prefix.
+    """
+    if type_ == "table" and name is not None:
+        return not name.startswith("checkpoint")
+    return True
 
 
 def run_migrations_offline() -> None:
@@ -60,7 +78,11 @@ def run_migrations_online() -> None:
     connectable = engine
 
     with connectable.connect() as connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            include_name=include_name,
+        )
 
         with context.begin_transaction():
             context.run_migrations()

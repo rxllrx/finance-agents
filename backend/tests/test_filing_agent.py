@@ -12,6 +12,7 @@ about what the real model answers; that is the job of the evaluation.
 
 import json
 import socket
+import uuid
 from decimal import Decimal
 from typing import cast
 from unittest.mock import Mock
@@ -591,8 +592,14 @@ def test_call_limit_forces_the_last_allowed_call_to_answer_and_ends_as_limit_rea
         "uncited_amounts": [],
     }
 
+    # The graph is compiled with a checkpointer, which needs a thread; a new
+    # identifier keeps this run apart from any other thread in memory.
     final_state = graph.build_graph().invoke(
-        initial_state, {"recursion_limit": graph.GRAPH_RECURSION_LIMIT}
+        initial_state,
+        {
+            "recursion_limit": graph.GRAPH_RECURSION_LIMIT,
+            "configurable": {"thread_id": str(uuid.uuid4())},
+        },
     )
 
     assert final_state["outcome"] == "limit_reached"

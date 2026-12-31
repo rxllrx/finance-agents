@@ -1,5 +1,4 @@
-import operator
-from typing import Annotated, Literal
+from typing import Literal
 
 from langgraph.graph import MessagesState
 
@@ -36,6 +35,9 @@ class FilingAgentState(MessagesState):
     # The section a summary answer covers, kept only when the cited passages
     # are all in it; None for every other answer.
     summarized_section: str | None
-    steps: Annotated[list[dict], operator.add]
+    # The tool calls of this turn. No operator.add: the tools node returns the
+    # complete list, and the empty list each turn starts with replaces the
+    # previous turn's steps in the thread's checkpoint.
+    steps: list[dict]
     # Amounts in the answer prose that no claim supports, as written.
     uncited_amounts: list[str]

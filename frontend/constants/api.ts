@@ -7,4 +7,7 @@ export const apiPaths = {
   filingAgentRuns: `${BACKEND_PREFIX}/api/filing-agent/runs`,
   filingAgentRun: (runIdentifier: number) =>
     `${BACKEND_PREFIX}/api/filing-agent/runs/${runIdentifier}`,
+  filingAgentConversations: `${BACKEND_PREFIX}/api/filing-agent/conversations`,
+  filingAgentConversation: (threadIdentifier: string) =>
+    `${BACKEND_PREFIX}/api/filing-agent/conversations/${threadIdentifier}`,
 } as const;

@@ -1,5 +1,5 @@
 {
-  "description": "Human coverage review of the six section_summary questions (#281, scope item 4): whether each reference key point in questions.json is covered by the run's claims.",
+  "description": "Human coverage review of the six section_summary questions: whether each reference key point in questions.json is covered by the run's claims.",
   "review_date": "2026-12-05",
   "reviewer": "Drafted by Claude Code from the saved results. The owner confirmed the verdicts, including the borderline ones, on 5 December 2026.",
   "model": "claude-opus-5-5 (the result files do not record the model name)",

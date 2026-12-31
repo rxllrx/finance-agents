@@ -1,11 +1,11 @@
 {
-  "description": "Model coverage review of section_summary runs (#296): whether each reference key point in questions.json is covered by the run's claims.",
+  "description": "Model coverage review of section_summary runs: whether each reference key point in questions.json is covered by the run's claims.",
   "grader_model": "claude-opus-5-5",
   "review_date": "2026-12-08",
   "reviewer": "Every partly_covered verdict of the grader was read against the key point and the cited claims. Drafted by Claude Code; the owner confirmed the verdicts, including the three borderline ones, on 8 December 2026.",
   "results_file": "results/20261208T185022Z.jsonl",
   "notes": [
-    "verdict, reason and claim_numbers are the grader's. reviewed_verdict is the verdict after the human review and exists only where the grader said partly_covered; covered and not_covered verdicts of the grader were taken as they are (decision in #296).",
+    "verdict, reason and claim_numbers are the grader's. reviewed_verdict is the verdict after the human review and exists only where the grader said partly_covered; covered and not_covered verdicts of the grader were taken as they are.",
     "reviewed_covered_count and reviewed_coverage_passed count the reviewed verdict where there is one and the grader's verdict otherwise.",
     "The result file is not in the repository (results/ is ignored)."
   ],

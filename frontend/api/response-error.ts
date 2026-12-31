@@ -1,3 +1,6 @@
+// The conversation asked for does not exist, as opposed to a failed request.
+export class ConversationNotFoundError extends Error {}
+
 const readResponseErrorMessage = async (
   response: Response,
   fallbackMessage: string,
