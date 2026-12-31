@@ -4,7 +4,7 @@
 PYTHON_EXECUTABLE := backend/.venv/bin/python
 
 .DEFAULT_GOAL := help
-.PHONY: help setup backend frontend dev db-check db-migrate db-revision test lint check build start
+.PHONY: help setup backend frontend dev db-check db-migrate db-revision test lint check build start docker-up docker-down
 
 help: ## Show this list
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-16s %s\n", $$1, $$2}'
@@ -53,3 +53,9 @@ build: ## Production build of the frontend
 
 start: ## Serve the built frontend
 	cd frontend && npm run start
+
+docker-up: ## Build and start everything in Docker, in the background
+	docker compose up -d --build
+
+docker-down: ## Stop the Docker containers; the database is kept
+	docker compose down
