@@ -1,0 +1,202 @@
+[
+  {
+    "name": "microsoft_headquarters_space_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Microsoft's 10-K for the fiscal year ended June 30, 2026. How much floor area does the company have in the region around its head office, and how much of that belongs to it rather than being rented? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "MSFT",
+        "form": "10-K",
+        "accession_number": "0001193125-26-323660"
+      },
+      "expected_paragraph_numbers": [
+        512
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "microsoft_headquarters_space_paraphrase",
+      "reference_passage": "We have approximately 14 million square feet of space located in King County, Washington that is used for engineering, sales, marketing, and operations, among other general and administrative purposes. These facilities include approximately 12 million square feet of owned space situated on approximately 520 acres of land we own at our corporate headquarters, and approximately 2 million square feet of space we lease."
+    }
+  },
+  {
+    "name": "microsoft_security_officer_reporting_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Microsoft's 10-K for the fiscal year ended June 30, 2026. Which executive does the top information security officer answer to? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "MSFT",
+        "form": "10-K",
+        "accession_number": "0001193125-26-323660"
+      },
+      "expected_paragraph_numbers": [
+        507
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "microsoft_security_officer_reporting_paraphrase",
+      "reference_passage": "Our CISO leads the strategy, engineering, and operations of cybersecurity across the company, and reports to the EVP of Cloud + AI."
+    }
+  },
+  {
+    "name": "nvidia_turnover_and_referrals_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about NVIDIA's 10-K for the fiscal year ended January 25, 2026. What share of staff left the company in the latest year, and what share of new recruits were recommended by current staff? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "NVDA",
+        "form": "10-K",
+        "accession_number": "0001045810-26-000021"
+      },
+      "expected_paragraph_numbers": [
+        190
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "nvidia_turnover_and_referrals_paraphrase",
+      "reference_passage": "Our employees also help to surface top talent, with over 40 percent of our new hires in fiscal year 2026 coming from employee referrals. In fiscal year 2026, our turnover rate was 3.7 percent."
+    }
+  },
+  {
+    "name": "nvidia_research_investment_since_inception_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about NVIDIA's 10-K for the fiscal year ended January 25, 2026. What is the total spending on R&D over the life of the company? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "NVDA",
+        "form": "10-K",
+        "accession_number": "0001045810-26-000021"
+      },
+      "expected_paragraph_numbers": [
+        101
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "nvidia_research_investment_since_inception_paraphrase",
+      "reference_passage": "We have invested over $76.7 billion in research and development since our inception, yielding inventions that are essential to modern computing."
+    }
+  },
+  {
+    "name": "meta_revenue_seasonality_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Meta Platforms' 2025 10-K. How do sales usually change around the year-end holidays and in the months right after? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "META",
+        "form": "10-K",
+        "accession_number": "0001628280-26-003942"
+      },
+      "expected_paragraph_numbers": [
+        733
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "meta_revenue_seasonality_paraphrase",
+      "reference_passage": "We believe that this seasonality in both advertising revenue and RL consumer hardware sales affects our quarterly results, which generally reflect significant growth in revenue between the third and fourth quarters and a decline between the fourth and subsequent first quarters."
+    }
+  },
+  {
+    "name": "meta_severance_package_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Meta Platforms' 2025 10-K. What do workers who lose their jobs in cutbacks get when they leave? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "META",
+        "form": "10-K",
+        "accession_number": "0001628280-26-003942"
+      },
+      "expected_paragraph_numbers": [
+        141
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "meta_severance_package_paraphrase",
+      "reference_passage": "We make it a priority to treat outgoing employees with respect and provide a generous severance package. For U.S. employees, that includes severance payments, payment for all remaining paid time off, and restricted stock unit vesting through their last day on payroll, as well as certain continuing coverage of the cost of healthcare for employees and their families, career services with an external vendor, and immigration support."
+    }
+  },
+  {
+    "name": "netflix_compensation_choice_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Netflix's 2025 10-K. What choices do staff get about how their pay is made up? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "NFLX",
+        "form": "10-K",
+        "accession_number": "0001065280-26-000034"
+      },
+      "expected_paragraph_numbers": [
+        97
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "netflix_compensation_choice_paraphrase",
+      "reference_passage": "We aim generally to pay our employees at their personal top of market, and they generally are able to choose the form of their compensation between cash and stock options."
+    }
+  },
+  {
+    "name": "netflix_membership_reporting_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Netflix's 2025 10-K. Now that the company no longer discloses subscriber counts, which measures does it focus on? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "NFLX",
+        "form": "10-K",
+        "accession_number": "0001065280-26-000034"
+      },
+      "expected_paragraph_numbers": [
+        310
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "netflix_membership_reporting_paraphrase",
+      "reference_passage": "(1) During the year ended December 31, 2025, we discontinued the reporting of membership numbers, including average paying memberships and average monthly revenue per paying membership, focusing instead on revenue and operating margin as the primary financial metrics that we believe best represent our business performance."
+    }
+  },
+  {
+    "name": "alphabet_extended_workforce_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Alphabet (Google)'s 2025 10-K. Besides its own employees, what kinds of outside workers does the company rely on? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "GOOGL",
+        "form": "10-K",
+        "accession_number": "0001652044-26-000018"
+      },
+      "expected_paragraph_numbers": [
+        183
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "alphabet_extended_workforce_paraphrase",
+      "reference_passage": "The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce."
+    }
+  },
+  {
+    "name": "alphabet_assets_not_yet_in_service_paraphrase_question",
+    "group": "filing_text",
+    "question": "This question is about Alphabet (Google)'s 2025 10-K. What does the company count as equipment and buildings that are not ready to use yet, and how long can it take before they go into use? Quote the sentence that answers it word for word in quotation marks, and cite the filing.",
+    "checks": {
+      "searched_filing": {
+        "ticker": "GOOGL",
+        "form": "10-K",
+        "accession_number": "0001652044-26-000018"
+      },
+      "expected_paragraph_numbers": [
+        733
+      ]
+    },
+    "source": {
+      "dataset": "Project-authored",
+      "retrieval_set_entry": "alphabet_assets_not_yet_in_service_paraphrase",
+      "reference_passage": "Assets not yet in service are those that are not ready for their intended use, including assets in the process of construction or assembly, and consist primarily of technical infrastructure. The time frame from date of purchase to placement in service of these assets may extend from months to years."
+    }
+  }
+]

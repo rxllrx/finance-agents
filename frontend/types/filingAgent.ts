@@ -3,6 +3,8 @@
 
 export type FilingAgentQuestionRequest = {
   question: string;
+  // Continues the conversation of an earlier result; left out to start a new one.
+  threadIdentifier?: string;
 };
 
 export type FilingEvidenceSource = {
@@ -100,10 +102,7 @@ export type FilingAgentRunError = {
 };
 
 export type FilingAgentOutcome =
-  | "answered"
-  | "not_found"
-  | "refused"
-  | "limit_reached";
+  "answered" | "not_found" | "refused" | "limit_reached";
 
 export type FilingAgentRunResponse = {
   runIdentifier: number;
@@ -117,6 +116,8 @@ export type FilingAgentRunResponse = {
   claimCheckStatistics: FilingClaimCheckStatistics;
   // The section a summary answer covers, such as "Item 1A"; null for every other answer.
   summarizedSection: string | null;
+  // The conversation this run belongs to; null for results saved before threads existed.
+  threadIdentifier: string | null;
 };
 
 export type FilingAgentStreamEvent =
@@ -126,11 +127,21 @@ export type FilingAgentStreamEvent =
 
 // Where the run shown in the answer card is: not started, in progress, or how it ended.
 export type FilingAgentRunStatus =
-  | "idle"
-  | "running"
-  | "finished"
-  | "stopped"
-  | "failed";
+  "idle" | "running" | "finished" | "stopped" | "failed";
+
+// One finished question of a conversation, kept so it stays readable after a follow-up.
+export type FilingAgentConversationTurn = {
+  question: string;
+  result: FilingAgentRunResponse;
+};
+
+// All finished turns of one saved conversation, oldest first.
+export type SavedFilingAgentConversation = {
+  threadIdentifier: string;
+  turns: FilingAgentConversationTurn[];
+  // True when a follow-up can still join the conversation.
+  canContinue: boolean;
+};
 
 export type SavedFilingAgentRun = {
   runIdentifier: number;
@@ -147,4 +158,15 @@ export type SavedFilingAgentRunSummary = {
   createdAt: string;
   status: "completed" | "refused";
   outcome: FilingAgentOutcome;
+};
+
+// One row of the conversations list: the runs of the user that share a thread.
+// A run saved without a thread identifier is a conversation of its own.
+export type SavedFilingAgentConversationSummary = {
+  threadIdentifier: string | null;
+  firstQuestion: string;
+  questionCount: number;
+  latestQuestionAt: string;
+  latestRunIdentifier: number;
+  latestOutcome: FilingAgentOutcome;
 };

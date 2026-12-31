@@ -3,11 +3,16 @@ import type {
   FilingAgentQuestionRequest,
   FilingAgentRunResponse,
   FilingAgentStreamEvent,
+  SavedFilingAgentConversation,
+  SavedFilingAgentConversationSummary,
   SavedFilingAgentRun,
   SavedFilingAgentRunSummary,
 } from "@/types/filingAgent";
 
-import { readResponseErrorMessage } from "@/api/response-error";
+import {
+  ConversationNotFoundError,
+  readResponseErrorMessage,
+} from "@/api/response-error";
 
 const readFilingAgentResponse = async <ResponseBody>(
   response: Response,
@@ -148,6 +153,19 @@ const listRecentFilingAgentRuns = async (
   );
 };
 
+const listRecentFilingAgentConversations = async (
+  signal?: AbortSignal,
+): Promise<SavedFilingAgentConversationSummary[]> => {
+  const response = await fetch(apiPaths.filingAgentConversations, {
+    cache: "no-store",
+    signal,
+  });
+  return readFilingAgentResponse(
+    response,
+    "Conversations could not be loaded.",
+  );
+};
+
 const getSavedFilingAgentRun = async (
   runIdentifier: number,
   signal?: AbortSignal,
@@ -162,9 +180,29 @@ const getSavedFilingAgentRun = async (
   );
 };
 
+const getSavedFilingAgentConversation = async (
+  threadIdentifier: string,
+  signal?: AbortSignal,
+): Promise<SavedFilingAgentConversation> => {
+  const response = await fetch(
+    apiPaths.filingAgentConversation(threadIdentifier),
+    { cache: "no-store", signal },
+  );
+  // Told apart from other failures so the page can show its "not found" line.
+  if (response.status === 404) {
+    throw new ConversationNotFoundError("That conversation was not found.");
+  }
+  return readFilingAgentResponse(
+    response,
+    "The conversation could not be loaded.",
+  );
+};
+
 export {
   askFilingAgent,
+  getSavedFilingAgentConversation,
   getSavedFilingAgentRun,
+  listRecentFilingAgentConversations,
   listRecentFilingAgentRuns,
   getStreaming,
 };

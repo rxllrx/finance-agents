@@ -1,11 +1,15 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import insert, select
+from sqlalchemy import Text, cast, func, insert, select
 
+from app.agents.filing_agent.graph import build_graph
 from app.database import engine
 from app.schemas.agents.filing_agents.models import (
     FilingAgentRunResponse,
     FilingAgentRunSnapshot,
+    SavedFilingAgentConversation,
+    SavedFilingAgentConversationSummary,
+    SavedFilingAgentConversationTurn,
     SavedFilingAgentRun,
     SavedFilingAgentRunSummary,
 )
@@ -26,6 +30,8 @@ def save_filing_agent_run(
     question: str,
     # None for a run started from a script, which no signed-in user owns.
     owner_username: str | None,
+    # The thread the run belongs to; the runner creates one when the request has none.
+    thread_identifier: str,
     run_result: dict,
     duration_milliseconds: int,
 ) -> int:
@@ -41,6 +47,7 @@ def save_filing_agent_run(
     run_insert_statement = insert(single_agent_runs).values(
         question=question,
         owner_username=owner_username,
+        thread_identifier=thread_identifier,
         result_snapshot=(
             None
             if status == "failed"
@@ -101,6 +108,54 @@ def get_saved_filing_agent_run(
     )
 
 
+def get_saved_filing_agent_conversation(
+    thread_identifier: str,
+) -> SavedFilingAgentConversation | None:
+    """Read every run of one thread and return its finished turns, oldest first.
+
+    Returns None when the thread has no finished run.
+    """
+    statement = (
+        select(
+            single_agent_runs.c.run_identifier,
+            single_agent_runs.c.question,
+            single_agent_runs.c.status,
+            single_agent_runs.c.result_snapshot,
+        )
+        .where(single_agent_runs.c.thread_identifier == thread_identifier)
+        .order_by(single_agent_runs.c.run_identifier)
+    )
+    with engine.connect() as connection:
+        runs = connection.execute(statement).mappings().all()
+    # A failed run has no answer to show, so it is not a turn.
+    turns = [
+        SavedFilingAgentConversationTurn(
+            question=run["question"],
+            # The identifier is not in the snapshot; it comes from the row.
+            result=FilingAgentRunResponse.model_validate(
+                {**run["result_snapshot"], "run_identifier": run["run_identifier"]}
+            ),
+        )
+        for run in runs
+        if run["status"] in ("completed", "refused")
+    ]
+    if not turns:
+        return None
+    # A failed latest run may have left part of its turn in the thread, so a
+    # follow-up would continue from a broken history.
+    latest_run_finished = runs[-1]["status"] in ("completed", "refused")
+    # A thread saved before the checkpointer used PostgreSQL has results in
+    # this table but no checkpoint, so the model would not know its history.
+    thread_snapshot = build_graph().get_state(
+        {"configurable": {"thread_id": thread_identifier}}
+    )
+    return SavedFilingAgentConversation(
+        thread_identifier=thread_identifier,
+        turns=turns,
+        can_continue=latest_run_finished and bool(thread_snapshot.values),
+    )
+
+
 def list_recent_filing_agent_runs(
     owner_username: str,
 ) -> list[SavedFilingAgentRunSummary]:
@@ -134,4 +189,90 @@ def list_recent_filing_agent_runs(
             outcome=row["outcome"],
         )
         for row in rows
+    ]
+
+
+def list_recent_filing_agent_conversations(
+    owner_username: str,
+) -> list[SavedFilingAgentConversationSummary]:
+    """List the user's latest conversations, newest first, in two queries.
+
+    single_agent_runs            one row per question
+          |  query 1: filter, group by conversation, aggregate, sort, limit
+          v
+    conversations                one row per conversation: the counts, the
+          |                      latest time and two run identifiers, no text
+          |  collect the earliest and latest run identifier of each
+          v
+    wanted_run_identifiers       a list of integers
+          |  query 2: the runs with those identifiers
+          v
+    runs                         one row per run: its question and outcome
+          |  index by run identifier
+          v
+    run_by_identifier            run identifier -> run
+          |  each conversation looks up its two runs
+          v
+    the returned summaries       first question from the earliest run,
+                                 outcome from the latest run
+    """
+    # Runs with the same thread identifier form one conversation. A run saved
+    # before thread identifiers existed has none, so its own run identifier is
+    # the key and it becomes a conversation of one question.
+    conversation_grouping_key = func.coalesce(
+        single_agent_runs.c.thread_identifier,
+        cast(single_agent_runs.c.run_identifier, Text),
+    )
+    latest_question_at = func.max(single_agent_runs.c.created_at)
+    latest_run_identifier = func.max(single_agent_runs.c.run_identifier)
+    conversations_statement = (
+        select(
+            # Every run of a group has the same thread identifier (or none), so
+            # max only satisfies the rule that a grouped column is an aggregate.
+            func.max(single_agent_runs.c.thread_identifier).label("thread_identifier"),
+            func.count().label("question_count"),
+            latest_question_at.label("latest_question_at"),
+            func.min(single_agent_runs.c.run_identifier).label(
+                "earliest_run_identifier"
+            ),
+            latest_run_identifier.label("latest_run_identifier"),
+        )
+        .where(
+            single_agent_runs.c.owner_username == owner_username,
+            single_agent_runs.c.status.in_(("completed", "refused")),
+        )
+        .group_by(conversation_grouping_key)
+        .order_by(latest_question_at.desc(), latest_run_identifier.desc())
+        .limit(RECENT_FILING_AGENT_RUN_LIMIT)
+    )
+    with engine.connect() as connection:
+        conversations = connection.execute(conversations_statement).mappings().all()
+        # No aggregate gives "the question of the earliest run", so a second
+        # query reads the earliest and the latest run of every conversation.
+        wanted_run_identifiers = [
+            conversation[column_name]
+            for conversation in conversations
+            for column_name in ("earliest_run_identifier", "latest_run_identifier")
+        ]
+        runs_statement = select(
+            single_agent_runs.c.run_identifier,
+            single_agent_runs.c.question,
+            single_agent_runs.c.result_snapshot["outcome"].astext.label("outcome"),
+        ).where(single_agent_runs.c.run_identifier.in_(wanted_run_identifiers))
+        runs = connection.execute(runs_statement).mappings().all()
+    run_by_identifier = {run["run_identifier"]: run for run in runs}
+    return [
+        SavedFilingAgentConversationSummary(
+            thread_identifier=conversation["thread_identifier"],
+            first_question=run_by_identifier[conversation["earliest_run_identifier"]][
+                "question"
+            ],
+            question_count=conversation["question_count"],
+            latest_question_at=conversation["latest_question_at"],
+            latest_run_identifier=conversation["latest_run_identifier"],
+            latest_outcome=run_by_identifier[conversation["latest_run_identifier"]][
+                "outcome"
+            ],
+        )
+        for conversation in conversations
     ]

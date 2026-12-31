@@ -1,5 +1,5 @@
 {
-  "description": "Model coverage review of the 18 section_summary runs made after the summary instruction was changed (#303): whether each reference key point in questions.json is covered by the run's claims.",
+  "description": "Model coverage review of the 18 section_summary runs made after the summary instruction was changed: whether each reference key point in questions.json is covered by the run's claims.",
   "grader_model": "claude-opus-5-5",
   "review_date": "2026-12-08",
   "reviewer": "Every partly_covered verdict of the grader was read against the key point and the cited claims. Drafted by Claude Code; the owner confirmed the verdicts on 8 December 2026.",

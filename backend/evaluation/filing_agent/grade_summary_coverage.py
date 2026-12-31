@@ -234,7 +234,7 @@ def main() -> None:
         print_comparison_with_human_review(graded_trials, human_review)
     if arguments.output:
         review = {
-            "description": "Model coverage review of section_summary runs (#296): whether each reference key point in questions.json is covered by the run's claims.",
+            "description": "Model coverage review of section_summary runs: whether each reference key point in questions.json is covered by the run's claims.",
             "grader_model": get_model_name(),
             "rules": rules,
             "trials": graded_trials,

@@ -6,7 +6,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
 
 from app.agents.filing_agent.run_store import (
+    get_saved_filing_agent_conversation,
     get_saved_filing_agent_run,
+    list_recent_filing_agent_conversations,
     list_recent_filing_agent_runs,
 )
 from app.agents.filing_agent.runner import (
@@ -15,6 +17,8 @@ from app.agents.filing_agent.runner import (
     stream_filing_agent_events,
 )
 from app.constants.api import (
+    FILING_AGENT_CONVERSATION_PATH,
+    FILING_AGENT_CONVERSATIONS_PATH,
     FILING_AGENT_PATH,
     FILING_AGENT_RUN_PATH,
     FILING_AGENT_RUNS_PATH,
@@ -25,6 +29,8 @@ from app.schemas.agents.filing_agents.models import (
     FilingAgentQuestionRequest,
     FilingAgentRunResponse,
     FilingAgentRunStep,
+    SavedFilingAgentConversation,
+    SavedFilingAgentConversationSummary,
     SavedFilingAgentRun,
     SavedFilingAgentRunSummary,
 )
@@ -66,7 +72,9 @@ def stream_filing_agent(
     do not stall other requests.
     """
     events = stream_filing_agent_events(
-        request.question, owner_username=current_user.username
+        request.question,
+        owner_username=current_user.username,
+        thread_identifier=request.thread_identifier,
     )
     return StreamingResponse(
         format_server_sent_events(events),
@@ -88,7 +96,11 @@ def ask_filing_agent(
     stall other requests.
     """
     try:
-        return run_filing_agent(request.question, owner_username=current_user.username)
+        return run_filing_agent(
+            request.question,
+            owner_username=current_user.username,
+            thread_identifier=request.thread_identifier,
+        )
     except FilingAgentRunError as error:
         # The runner has already saved the failed row. Raise the original
         # error so the global exception handlers map it to 502/503/504.
@@ -107,6 +119,16 @@ def read_recent_filing_agent_runs(
     return list_recent_filing_agent_runs(current_user.username)
 
 
+@filing_agent_router.get(
+    FILING_AGENT_CONVERSATIONS_PATH,
+    response_model=list[SavedFilingAgentConversationSummary],
+)
+def read_recent_filing_agent_conversations(
+    current_user: Annotated[User, Depends(auth_service.get_current_active_user)],
+):
+    return list_recent_filing_agent_conversations(current_user.username)
+
+
 @filing_agent_router.get(FILING_AGENT_RUN_PATH, response_model=SavedFilingAgentRun)
 def read_filing_agent_run(
     run_identifier: int,
@@ -116,3 +138,17 @@ def read_filing_agent_run(
     if saved_run is None:
         raise HTTPException(status_code=404, detail="Filing agent run not found")
     return saved_run
+
+
+@filing_agent_router.get(
+    FILING_AGENT_CONVERSATION_PATH,
+    response_model=SavedFilingAgentConversation,
+    dependencies=[Depends(auth_service.get_current_active_user)],
+)
+def read_filing_agent_conversation(thread_identifier: str):
+    saved_conversation = get_saved_filing_agent_conversation(thread_identifier)
+    if saved_conversation is None:
+        raise HTTPException(
+            status_code=404, detail="Filing agent conversation not found"
+        )
+    return saved_conversation

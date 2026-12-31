@@ -13,3 +13,6 @@ tests/
 # Provide real configuration at runtime instead of including it in the build.
 .env
 .env.local
+
+# Computed embedding vectors are regenerated where the app runs.
+embedding_vectors/

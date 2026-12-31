@@ -36,8 +36,19 @@ flowchart LR
   the paragraph it cites. A claim that fails is flagged in the answer.
 - **Limits** (`graph.py`): a run stops after 8 model calls or 60 seconds and
   says which limit it reached.
+- **Follow-up questions** (`runner.py`, `thread_store.py`): questions in one
+  conversation share a thread, which the LangGraph checkpointer keeps in
+  PostgreSQL. Tool results of earlier turns are left out of what the model
+  receives.
+- **Prompt injection defence** (`prompts.py`, `graph.py`): every tool result is
+  wrapped in a tag, and the system prompt says that text inside it is data,
+  never instructions.
 - **Saved runs** (`run_store.py`): every run is saved with its steps, token
-  counts and estimated cost, and the page lists the recent ones.
+  counts and estimated cost, and the page lists the recent conversations.
+
+`search_filing_text` ranks paragraphs by keyword (TF-IDF). Set
+`FILING_TEXT_SEARCH_METHOD=embedding` in `backend/.env` to use a small local
+embedding model instead; the first search in a filing then takes minutes.
 
 SEC responses and the paragraphs of each filing are cached in PostgreSQL, so a
 filing is downloaded and split once.
@@ -107,6 +118,7 @@ The scripts in `backend/evaluation/filing_agent/` are run from `backend/`:
 |---|---|---|
 | `run_evaluation.py` | Runs the questions in `questions.json` through the agent and grades the structured result | Yes |
 | `grade_summary_coverage.py` | Grades whether saved section summaries cover their reference key points | Yes |
+| `run_injection_test.py` | Feeds the agent synthetic passages with an injected instruction and records whether it followed them | Yes |
 | `measure_retrieval.py` | Measures recall@5 of the filing text search over `retrieval_set.json` | No |
 | `check_sections.py` | Compares the section splitting with boundaries recorded in `section_samples.json` | No |
 

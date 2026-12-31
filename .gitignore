@@ -26,3 +26,6 @@ dist/
 
 # Evaluation results are written on every run and are not committed.
 /backend/evaluation/filing_agent/results/
+
+# Embedding vectors of filing paragraphs; computed, can be regenerated
+/backend/embedding_vectors/

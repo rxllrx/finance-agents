@@ -12,6 +12,7 @@ one section of a 10-K or 10-Q from start to finish, list_filing_sections
 (find the section's label) comes before read_filing_section.
 """
 
+import os
 from typing import Any
 
 import httpx
@@ -48,9 +49,12 @@ from app.services.sec.sec_company_tickers_service import (
 
 # search_filing_text returns at most this many passages, best match first.
 MAXIMUM_PASSAGES = 5
+# The environment variable that chooses how search_filing_text scores paragraphs:
+# "keyword" (TF-IDF, used when the variable is not set) or "embedding".
+SEARCH_METHOD_VARIABLE = "FILING_TEXT_SEARCH_METHOD"
 # read_filing_section returns at most this many paragraphs per call. Starting
 # value: a run has few model calls, and 80 lets a long section such as a
-# 145-paragraph Risk Factors section be read in two calls. Tuned in #281.
+# 145-paragraph Risk Factors section be read in two calls.
 SECTION_PAGE_SIZE = 80
 # Only these forms are organized by the Item headings the section tools rely on.
 SECTION_FORMS = {"10-K", "10-Q"}
@@ -298,6 +302,20 @@ def find_filing(
     )
 
 
+def score_paragraphs_by_keyword(paragraph_texts: list[str], query: str):
+    """Return one TF-IDF similarity score per paragraph, in the order given."""
+    # TF-IDF turns each paragraph into a list of word weights: a word weighs
+    # more when it is frequent in that paragraph and rare in the others.
+    # stop_words="english" drops common words such as "the" and "of".
+    vectorizer = TfidfVectorizer(stop_words="english")
+    paragraph_vectors = vectorizer.fit_transform(paragraph_texts)
+    # The query is weighted with the vocabulary learned from this filing.
+    query_vector = vectorizer.transform([query])
+    # Cosine similarity scores each paragraph against the query: 0 means no
+    # shared words, 1 means the same mix of words.
+    return cosine_similarity(query_vector, paragraph_vectors).ravel()
+
+
 @traceable(run_type="tool")
 def search_filing_text(ticker: str, accession_number: str, query: str) -> dict:
     """Search one filing's text and return the paragraphs closest to the query.
@@ -313,6 +331,24 @@ def search_filing_text(ticker: str, accession_number: str, query: str) -> dict:
     source filing, for evidence collection. An unknown ticker, a filing that
     is not in the company's recent list or a query with no match adds an
     "error" message.
+    """
+    search_method = os.environ.get(SEARCH_METHOD_VARIABLE, "keyword")
+    return search_filing_passages(
+        ticker, accession_number, query, search_method, MAXIMUM_PASSAGES
+    )
+
+
+def search_filing_passages(
+    ticker: str,
+    accession_number: str,
+    query: str,
+    search_method: str,
+    maximum_passages: int,
+) -> dict:
+    """Do the work of search_filing_text with a chosen search and passage count.
+
+    search_method is "keyword" (TF-IDF) or "embedding". The result has the same
+    keys as search_filing_text, with up to maximum_passages passages.
     """
     ticker = ticker.strip().upper()
     accession_number = accession_number.strip()
@@ -341,16 +377,23 @@ def search_filing_text(ticker: str, accession_number: str, query: str) -> dict:
     )
     paragraph_texts = [paragraph["paragraph_text"] for paragraph in paragraphs]
 
-    # TF-IDF turns each paragraph into a list of word weights: a word weighs
-    # more when it is frequent in that paragraph and rare in the others.
-    # stop_words="english" drops common words such as "the" and "of".
-    vectorizer = TfidfVectorizer(stop_words="english")
-    paragraph_vectors = vectorizer.fit_transform(paragraph_texts)
-    # The query is weighted with the vocabulary learned from this filing.
-    query_vector = vectorizer.transform([query])
-    # Cosine similarity scores each paragraph against the query: 0 means no
-    # shared words, 1 means the same mix of words.
-    similarity_scores = cosine_similarity(query_vector, paragraph_vectors).ravel()
+    if search_method == "keyword":
+        similarity_scores = score_paragraphs_by_keyword(paragraph_texts, query)
+    elif search_method == "embedding":
+        # Imported here, not at the top of the file: importing the module loads
+        # the embedding model, which the keyword search does not need.
+        from app.agents.filing_agent.embedding_search import (
+            score_paragraphs_by_embedding,
+        )
+
+        similarity_scores = score_paragraphs_by_embedding(
+            accession_number, paragraph_texts, query
+        )
+    else:
+        raise ValueError(
+            f'{SEARCH_METHOD_VARIABLE} must be "keyword" or "embedding", '
+            f'not "{search_method}".'
+        )
 
     passages = []
     for paragraph, similarity_score in zip(paragraphs, similarity_scores):
@@ -374,7 +417,7 @@ def search_filing_text(ticker: str, accession_number: str, query: str) -> dict:
         if passage["text"] not in returned_texts:
             returned_texts.add(passage["text"])
             result["passages"].append(passage)
-        if len(result["passages"]) == MAXIMUM_PASSAGES:
+        if len(result["passages"]) == maximum_passages:
             break
     if not result["passages"]:
         return {

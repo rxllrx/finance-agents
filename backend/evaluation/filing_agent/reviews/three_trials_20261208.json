@@ -1,5 +1,5 @@
 {
-  "description": "Failure review of three trials of all 27 questions (#295, scope item 4): one failure category for every trial the automatic grader failed.",
+  "description": "Failure review of three trials of all 27 questions: one failure category for every trial the automatic grader failed.",
   "review_date": "2026-12-08",
   "reviewer": "Drafted by Claude Code from the saved results. No trial failed, so there were no verdicts for the owner to confirm.",
   "model": "claude-opus-5-5",
@@ -13,9 +13,9 @@
     "harness_limit": "The run was stopped by a limit or an error of the runner or the grader, not by the content of the answer."
   },
   "notes": [
-    "The five categories are the ones named in #281, scope item 4. Their one-line definitions are written here for the first time.",
+    "The five categories and their one-line definitions are written here for the first time.",
     "A trial is listed in trials only when the automatic grader failed it. This run has none.",
-    "Coverage of the 18 section_summary trials is not reviewed here; that is #296.",
+    "Coverage of the 18 section_summary trials is not reviewed here; coverage_three_trials_20261208.json holds that review.",
     "The result file is not in the repository (results/ is ignored)."
   ],
   "trials": [],

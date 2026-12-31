@@ -21,17 +21,29 @@ type FilingAgentQuestionFormProps = {
   isLoading: boolean;
   // Points at the question box so the page can move the keyboard focus to it.
   questionInputReference: RefObject<HTMLTextAreaElement | null>;
+  // The finished turns of the open conversation; 0 when none is open.
+  conversationTurnCount: number;
+  // A stopped, failed or saved result is on the page, so the next question starts a new conversation.
+  isConversationEnded: boolean;
+  // The conversation on the page was saved and can be read but not continued.
+  isReadOnlyConversation: boolean;
+  onNewConversation: () => void;
   onAsk: (question: string) => void;
 };
 
 const FilingAgentQuestionForm = ({
   isLoading,
   questionInputReference,
+  conversationTurnCount,
+  isConversationEnded,
+  isReadOnlyConversation,
+  onNewConversation,
   onAsk,
 }: FilingAgentQuestionFormProps) => {
   const [question, setQuestion] = useState("");
   const trimmedQuestion = question.trim();
   const isQuestionTooShort = trimmedQuestion.length < MINIMUM_QUESTION_LENGTH;
+  const isConversationOpen = conversationTurnCount > 0;
 
   return (
     <Card>
@@ -56,10 +68,46 @@ const FilingAgentQuestionForm = ({
               value={question}
               maxLength={MAXIMUM_QUESTION_LENGTH}
               rows={3}
-              placeholder="What did Microsoft say about capital spending in its latest 10-Q?"
+              placeholder={
+                isConversationOpen
+                  ? "Ask a follow-up, or start a new conversation…"
+                  : "What did Microsoft say about capital spending in its latest 10-Q?"
+              }
               onChange={(event) => setQuestion(event.target.value)}
             />
           </Field>
+          {/* The live region stays mounted so a change of the line is announced. */}
+          <div
+            aria-live="polite"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground empty:hidden"
+          >
+            {isConversationOpen && (
+              <>
+                <span>
+                  Follow-ups continue this conversation (
+                  {conversationTurnCount === 1
+                    ? "1 turn"
+                    : `${conversationTurnCount} turns`}
+                  ).
+                </span>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={onNewConversation}
+                >
+                  New conversation
+                </Button>
+              </>
+            )}
+            {isConversationEnded && (
+              <span>
+                {isReadOnlyConversation
+                  ? "This conversation can be read but not continued. The next question starts a new one."
+                  : "The next question starts a new conversation."}
+              </span>
+            )}
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
               <span>Try:</span>

@@ -6,6 +6,7 @@ langchain
 langchain-anthropic
 langchain-openai
 langgraph
+langgraph-checkpoint-postgres
 langsmith
 openai
 pydantic>=2.11,<3
@@ -18,3 +19,4 @@ lxml
 psycopg[binary]
 SQLAlchemy
 scikit-learn
+fastembed

@@ -4,6 +4,11 @@ From backend/:
     .venv/bin/python evaluation/filing_agent/run_evaluation.py
     .venv/bin/python evaluation/filing_agent/run_evaluation.py --trials 3
     .venv/bin/python evaluation/filing_agent/run_evaluation.py microsoft_revenue_quarter
+    .venv/bin/python evaluation/filing_agent/run_evaluation.py --questions-file evaluation/filing_agent/paraphrase_questions.json
+
+questions.json is the main set. paraphrase_questions.json asks, in words the
+filing does not use, for one known paragraph; it compares the keyword and the
+embedding search (FILING_TEXT_SEARCH_METHOD) on complete answers.
 
 Every trial calls the real model and the SEC API, so a full run costs money.
 """
@@ -94,12 +99,18 @@ def grade_reported_figure(question: dict, run_result: dict) -> list[str]:
 
 
 def grade_filing_text(question: dict, run_result: dict) -> list[str]:
-    """A claim must have a passed quotation check and cite the expected filing."""
+    """A claim must have a passed quotation check and cite the expected filing.
+
+    When the question lists expected_paragraph_numbers, that claim must also
+    cite one of those paragraphs.
+    """
     if run_result["outcome"] != "answered":
         return [f"outcome is {run_result['outcome']}, expected answered"]
     expected_accession_number = question["checks"]["searched_filing"][
         "accession_number"
     ]
+    expected_paragraph_numbers = question["checks"].get("expected_paragraph_numbers")
+    quoted_paragraph_numbers = []
     for claim in run_result["claims"]:
         cited_accession_numbers = [
             claim_source["source"]["accession_number"]
@@ -110,7 +121,24 @@ def grade_filing_text(question: dict, run_result: dict) -> list[str]:
             and "quotation" in claim["check"]["methods"]
             and expected_accession_number in cited_accession_numbers
         ):
-            return []
+            if expected_paragraph_numbers is None:
+                return []
+            cited_paragraph_numbers = [
+                claim_source.get("paragraph_number")
+                for claim_source in claim["sources"]
+            ]
+            if any(
+                paragraph_number in expected_paragraph_numbers
+                for paragraph_number in cited_paragraph_numbers
+            ):
+                return []
+            quoted_paragraph_numbers.extend(cited_paragraph_numbers)
+    if quoted_paragraph_numbers:
+        failure = (
+            f"quoted paragraphs {quoted_paragraph_numbers}, "
+            f"expected one of {expected_paragraph_numbers}"
+        )
+        return [failure]
     return [f"no claim has a passed quotation check citing {expected_accession_number}"]
 
 
@@ -260,9 +288,15 @@ def main() -> None:
     )
     parser.add_argument("question_name", nargs="?", help="run only this question")
     parser.add_argument("--trials", type=int, default=1)
+    parser.add_argument(
+        "--questions-file",
+        type=Path,
+        default=QUESTIONS_PATH,
+        help="the questions to run (default: questions.json)",
+    )
     arguments = parser.parse_args()
 
-    questions = json.loads(QUESTIONS_PATH.read_text())
+    questions = json.loads(arguments.questions_file.read_text())
     if arguments.question_name:
         questions = [
             question
