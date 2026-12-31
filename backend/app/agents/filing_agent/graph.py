@@ -1,8 +1,15 @@
 import copy
 import json
 import time
+from collections.abc import Sequence
 
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    AnyMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
@@ -302,20 +309,38 @@ def route_after_finalize(state: FilingAgentState):
     return END
 
 
-def scope_node(state: FilingAgentState):
-    # The scope check reads the thread's questions and answers, without the
-    # system prompt, the tool calls and the tool results. The runner puts the
-    # question last, so the latest message is the one to judge; the earlier
-    # ones only show what a short follow-up refers to.
-    accepted_messages = []
-    for message in state["messages"]:
+def build_scope_question(messages: Sequence[AnyMessage]) -> str:
+    """Write the text the scope check judges: the question, after any earlier turns.
+
+    The earlier turns are quoted in one message instead of sent as chat
+    messages. As chat messages, their JSON answers led the model to answer the
+    new question in the same form instead of giving the one-word verdict.
+    """
+    # The runner puts the question last. The earlier questions and answers only
+    # show what a short follow-up refers to; the system prompt, the tool calls
+    # and the tool results are left out.
+    question = messages[-1].text
+    earlier_lines = []
+    for message in messages[:-1]:
         if isinstance(message, HumanMessage):
-            accepted_messages.append(message)
+            earlier_lines.append(f"User: {message.text}")
         elif isinstance(message, AIMessage) and not message.tool_calls:
-            # Only the text: an answer may carry a thinking block, which the
-            # provider rejects outside the conversation that produced it.
-            accepted_messages.append(AIMessage(message.text))
-    scope_messages = [SystemMessage(QUESTION_SCOPE_PROMPT), *accepted_messages]
+            earlier_lines.append(f"Assistant: {message.text}")
+    if not earlier_lines:
+        return question
+    earlier_conversation = "\n".join(earlier_lines)
+    return (
+        f"<earlier_conversation>\n{earlier_conversation}\n</earlier_conversation>\n\n"
+        f"Question to judge: {question}\n\n"
+        "Do not answer the question. Reply with exactly one word: ALLOWED or REFUSE."
+    )
+
+
+def scope_node(state: FilingAgentState):
+    scope_messages = [
+        SystemMessage(QUESTION_SCOPE_PROMPT),
+        HumanMessage(build_scope_question(state["messages"])),
+    ]
     model = get_model()
     try:
         scope_response = invoke_model(model, scope_messages)

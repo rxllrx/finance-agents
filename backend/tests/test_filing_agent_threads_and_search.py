@@ -205,16 +205,21 @@ def test_follow_up_scope_check_reads_the_questions_and_the_answer_only(
     runner.run_filing_agent(FOLLOW_UP_QUESTION, thread_identifier=thread_identifier)
 
     scope_messages = scripted_agent.received_messages[3]
+    # One message: earlier answers sent as chat messages invite another answer.
     assert [type(message) for message in scope_messages] == [
         SystemMessage,
         HumanMessage,
-        AIMessage,
-        HumanMessage,
     ]
     assert scope_messages[0].content == QUESTION_SCOPE_PROMPT
-    assert scope_messages[1].content == FIRST_QUESTION
-    assert "A synthetic final answer" in scope_messages[2].content
-    assert scope_messages[3].content == FOLLOW_UP_QUESTION
+    earlier_conversation, question_to_judge = scope_messages[1].content.split(
+        "</earlier_conversation>"
+    )
+    assert f"User: {FIRST_QUESTION}" in earlier_conversation
+    assert "A synthetic final answer" in earlier_conversation
+    assert "A synthetic supplier paragraph." not in earlier_conversation
+    assert f"Question to judge: {FOLLOW_UP_QUESTION}" in question_to_judge
+    # Without an earlier turn the question is sent as it is.
+    assert scripted_agent.received_messages[0][1].content == FIRST_QUESTION
 
 
 def test_follow_up_has_its_own_steps_and_counters_and_keeps_the_evidence(
@@ -328,13 +333,10 @@ def test_scope_check_gets_the_answer_text_without_its_thinking_block(monkeypatch
     assert [type(message) for message in scope_messages] == [
         SystemMessage,
         HumanMessage,
-        AIMessage,
-        HumanMessage,
     ]
     assert scope_messages[0].content == QUESTION_SCOPE_PROMPT
-    # A plain string: no thinking block, which the provider rejects outside
-    # the conversation that produced it.
-    assert scope_messages[2].content == "A synthetic answer."
+    assert "Assistant: A synthetic answer." in scope_messages[1].content
+    assert "Synthetic reasoning." not in scope_messages[1].content
     # An allowed question only starts the clock.
     assert set(state_update) == {"start_time"}
 

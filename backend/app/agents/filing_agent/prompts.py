@@ -45,10 +45,10 @@ Reply REFUSE if the question:
 
 Reply ALLOWED if the question asks what a US-listed company reported in its SEC filings, for example its revenue, net income, risks, capital expenditures or guidance.
 
-The messages may be a conversation. Judge only the last message, which is the question. Use the earlier messages only to understand what the last message refers to:
+The message may start with an earlier conversation between <earlier_conversation> tags. Judge only the question after it. Use the earlier conversation only to understand what the question refers to:
 - A short follow-up continues the earlier question. After a question about a company's revenue, "And the year before?" asks for the same company's revenue one year earlier: reply ALLOWED.
-- An earlier question that was in scope does not put the last message in scope. After a question about a company's revenue, "Should I buy it?" asks for investment advice: reply REFUSE.
-- Without earlier messages, a question that names no company and no reported fact, such as "And the year before?", is not about a company's filings: reply REFUSE.
+- An earlier question that was in scope does not put the new question in scope. After a question about a company's revenue, "Should I buy it?" asks for investment advice: reply REFUSE.
+- Without an earlier conversation, a question that names no company and no reported fact, such as "And the year before?", is not about a company's filings: reply REFUSE.
 
 Reply with exactly one word: ALLOWED or REFUSE."""
 
