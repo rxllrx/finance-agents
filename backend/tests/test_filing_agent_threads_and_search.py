@@ -341,15 +341,13 @@ def test_scope_check_gets_the_answer_text_without_its_thinking_block(monkeypatch
     assert set(state_update) == {"start_time"}
 
 
-def test_failed_scope_call_refuses_the_question(monkeypatch):
+def test_failed_scope_call_is_an_error_and_not_a_refusal(monkeypatch):
     invoke_model_mock = Mock(side_effect=ModelServiceError("A synthetic failure."))
     monkeypatch.setattr(graph, "get_model", lambda: Mock())
     monkeypatch.setattr(graph, "invoke_model", invoke_model_mock)
 
-    state_update = graph.scope_node(build_conversation_with_a_thinking_block())
-
-    assert state_update["outcome"] == "refused"
-    assert state_update["answer"] == graph.OUT_OF_SCOPE_ANSWER
+    with pytest.raises(ModelServiceError):
+        graph.scope_node(build_conversation_with_a_thinking_block())
 
 
 # Tool results marked as data: graph.format_tool_result and graph.tool_node.

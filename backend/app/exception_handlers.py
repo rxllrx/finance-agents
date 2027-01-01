@@ -24,7 +24,7 @@ INFRASTRUCTURE_ERROR_RESPONSES = {
     ),
     ModelAuthenticationError: (
         503,
-        "Model authentication failed. Check the backend configuration.",
+        "The model service rejected the API key. Check the key in backend/.env.",
     ),
     ModelTimeoutError: (504, "The model analysis timed out. Please try again later."),
     ModelConnectionError: (

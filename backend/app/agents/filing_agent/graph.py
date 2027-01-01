@@ -38,12 +38,6 @@ from app.agents.filing_agent.verification import (
     build_revision_feedback,
     find_uncited_amounts,
 )
-from app.clients.ai_client import (
-    ModelAuthenticationError,
-    ModelConnectionError,
-    ModelServiceError,
-    ModelTimeoutError,
-)
 from app.schemas.agents.filing_agents.models import FilingModelAnswer
 
 # The most model calls one run may make. The scope call is not counted.
@@ -341,20 +335,10 @@ def scope_node(state: FilingAgentState):
         SystemMessage(QUESTION_SCOPE_PROMPT),
         HumanMessage(build_scope_question(state["messages"])),
     ]
-    model = get_model()
-    try:
-        scope_response = invoke_model(model, scope_messages)
-        is_in_scope = scope_response.text.strip().lower() == "allowed"
-    except (
-        ModelAuthenticationError,
-        ModelConnectionError,
-        ModelServiceError,
-        ModelTimeoutError,
-    ):
-        # A failed scope call counts as out of scope: without a verdict the
-        # question must not reach the tools.
-        is_in_scope = False
-    if is_in_scope:
+    # A failed call is not caught: it ends the run with an error, so the question
+    # does not reach the tools and a wrong API key is not shown as a refusal.
+    scope_response = invoke_model(get_model(), scope_messages)
+    if scope_response.text.strip().lower() == "allowed":
         # Allowed: the time limit is measured from here, after the scope call.
         return {"start_time": time.monotonic()}
     # Refused: the fixed text becomes the answer and the run ends without claims.
