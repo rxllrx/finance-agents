@@ -9,6 +9,8 @@ claim against the source it cites.
 > affiliated with the SEC. An answer can still be wrong or incomplete: open the
 > linked filing before relying on a number.
 
+![The filing agent answers a question about Microsoft's revenue and shows the checked claim with links to the 10-Q](docs/images/filing-agent.png)
+
 ## Contents
 
 [Features](#features) · [Architecture](#architecture) ·

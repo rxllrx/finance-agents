@@ -1,10 +1,12 @@
+import { Fragment } from "react";
+
 import type { FilingAgentRunResponse } from "@/types/filingAgent";
 
 import FilingAgentClaimList from "./FilingAgentClaimList";
 import FilingAgentSectionSummary from "./FilingAgentSectionSummary";
 import FilingAgentStepList from "./FilingAgentStepList";
 
-import { Info, TriangleAlert } from "lucide-react";
+import { ExternalLink, Info, TriangleAlert } from "lucide-react";
 
 type FilingAgentResultProps = {
   // The question the result answers; shown so a reopened result names its question.
@@ -36,6 +38,28 @@ const getOutcomeNotice = (
     default:
       return assertUnreachable(filingAgentResult.outcome);
   }
+};
+
+// A source line the backend adds below the answer: "- [MSFT 10-Q, filed ...](https://www.sec.gov/...)".
+const sourceLinePattern = /^- \[(.+)\]\((https:\/\/www\.sec\.gov\/\S+)\)$/;
+
+// Shows a source line as a link and every other line of the answer as plain text.
+const renderAnswerLine = (answerLine: string) => {
+  const sourceLineMatch = answerLine.match(sourceLinePattern);
+  if (!sourceLineMatch) return answerLine;
+  const [, sourceLabel, filingUrl] = sourceLineMatch;
+  return (
+    <a
+      href={filingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${sourceLabel}, opens on sec.gov in a new tab`}
+      className="inline-flex items-center gap-1 rounded-md text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+    >
+      <span>{sourceLabel}</span>
+      <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+    </a>
+  );
 };
 
 // One finished result: its question, answer, claims and steps. Shared by the
@@ -74,13 +98,19 @@ const FilingAgentResult = ({
             : `${failedClaimCount} claims do not match the filing records they cite.`}
         </p>
       )}
-      {/* The answer is plain text; whitespace-pre-line keeps its line breaks. */}
+      {/* The answer is plain text except for its source links; whitespace-pre-line keeps the line breaks. */}
       <p
         className={`whitespace-pre-line break-words leading-relaxed ${
           isAnswerMuted ? "text-sm text-muted-foreground" : ""
         }`}
       >
-        {filingAgentResult.answer}
+        {filingAgentResult.answer.split("\n").map((answerLine, index) => (
+          // The lines of a finished answer never change, so the position is a stable key.
+          <Fragment key={index}>
+            {index > 0 && "\n"}
+            {renderAnswerLine(answerLine)}
+          </Fragment>
+        ))}
       </p>
       {/* In a summary the claims are the points, so they are shown as a list, not behind a toggle. */}
       {filingAgentResult.summarizedSection ? (
