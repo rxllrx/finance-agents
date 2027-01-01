@@ -14,7 +14,7 @@ claim against the source it cites.
 [Features](#features) · [Architecture](#architecture) ·
 [Installation](#installation) · [Usage](#usage) ·
 [Configuration](#configuration) · [Evaluation](#evaluation) ·
-[Development](#development) · [To do](#to-do) · [License](#license)
+[Development](#development) · [Future work](#future-work) · [License](#license)
 
 ## Features
 
@@ -251,16 +251,25 @@ This runs Ruff, ESLint, the TypeScript type check and the backend tests. The
 tests are offline: they call neither a model nor the SEC. Run `make` to list
 the other commands.
 
-## To do
+## Future work
 
-- [ ] Find short table rows in filings; the text search can miss them, such as
-      a revenue line of a single product.
-- [ ] Make DeepSeek finish within the call limit and always reply in the
-      required format.
-- [ ] Show a failed model call as an error. When the first call fails, for
-      example because of a wrong key, the page shows a refusal.
-- [ ] Count the scope call in the cost estimate.
-- [ ] Add more agents for public financial data.
+Filing agent:
+
+- **Better search in tables.** Find short table rows, such as the revenue line
+  of a single product, which the text search can miss.
+- **Steadier results across models.** Finish within the call limit and reply in
+  the required format, whichever model is used.
+- **Richer streaming page.** Show the answer and its claims as they are
+  written, not only the search steps.
+- **Code agent.** Let the model write code that calls the tools, and compare
+  its accuracy, cost and speed with the current tool calling.
+
+New agents and platforms:
+
+- **News agent.** Fetch recent news about a company and cite each source.
+- **Portfolio agent.** Analyze a set of holdings and backtest a strategy on
+  past data. For information only; it would not place trades.
+- **On a phone.** Run an agent on a mobile device with a small local model.
 
 ## License
 
